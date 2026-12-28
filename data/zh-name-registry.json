@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T09:53:11.529Z",
+  "updatedAt": "2026-12-28T09:57:28.184Z",
   "entries": {
     "3927-0a3b31": {
       "upstreamHash": "dcd929ca48d7",
@@ -14,7 +14,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "85td-cf663d": {
       "upstreamHash": "598d6742370f",
@@ -30,6 +30,62 @@
       "evidence": "domain_match; phonetic=0.45; own_site_jsonld",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "a-cheng-goose-zhongshan-5e3f3d": {
+      "upstreamHash": "2845de89b88c",
+      "region": "TW",
+      "nameEn": "A Cheng Goose (Zhongshan)",
+      "zhNameOfficial": "阿城我鳥肉",
+      "zhNameTw": "阿城我鳥肉",
+      "zhNameCn": "阿城我鸟肉",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.53; dist=40m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "a-kun-mian-77d513": {
+      "upstreamHash": "1fb3cfa0027a",
+      "region": "TW",
+      "nameEn": "A Kun Mian",
+      "zhNameOfficial": "阿坤麵",
+      "zhNameTw": "阿坤麵",
+      "zhNameCn": "阿坤面",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "pinyin_exact=1.00; geo_pinyin_lock; dist=13m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "a-ming-zhu-xing-baoan-road-b83e10": {
+      "upstreamHash": "e5032011616d",
+      "region": "TW",
+      "nameEn": "A Ming Zhu Xing (Baoan Road)",
+      "zhNameOfficial": "阿明豬心",
+      "zhNameTw": "阿明豬心",
+      "zhNameCn": "阿明猪心",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.95; geo_phonetic_lock; dist=21m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "a-xing-shi-mu-yu-7d5bd5": {
+      "upstreamHash": "e8fc83cb99e7",
+      "region": "TW",
+      "nameEn": "A Xing Shi Mu Yu",
+      "zhNameOfficial": "阿興蝨目魚",
+      "zhNameTw": "阿興蝨目魚",
+      "zhNameCn": "阿兴虱目鱼",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "pinyin_exact=1.00; geo_pinyin_lock; dist=6m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "academia-09e729": {
       "upstreamHash": "e482bd877764",
       "region": "HK",
@@ -43,6 +99,20 @@
       "confidence": 95,
       "evidence": "lic=2212824100; fehd_stem_exact=1.00; addr_exact_road_num",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "amajia-7fe938": {
+      "upstreamHash": "78fbf87590b7",
+      "region": "TW",
+      "nameEn": "Amajia",
+      "zhNameOfficial": "阿嬤家漁村料理",
+      "zhNameTw": "阿嬤家漁村料理",
+      "zhNameCn": "阿嬷家渔村料理",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "osm_en_tag=1.00; dist=16m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "amaze-993880": {
       "upstreamHash": "f1b227dc303a",
@@ -126,7 +196,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "ba-yi-0a99a9": {
       "upstreamHash": "867e174bbace",
@@ -140,7 +210,35 @@
       "source": "hk_fehd",
       "confidence": 57,
       "evidence": "addr_exact_road_num; phonetic=0.85",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "baa-wanli-goat-63003a": {
+      "upstreamHash": "fb722a176644",
+      "region": "TW",
+      "nameEn": "BAA Wanli Goat",
+      "zhNameOfficial": "灣裡羊肉店",
+      "zhNameTw": "灣裡羊肉店",
+      "zhNameCn": "湾里羊肉店",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 92,
+      "evidence": "phone_match; phone_colocated; dist=4m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "bak-kut-pan-16fc44": {
+      "upstreamHash": "513e903d1f72",
+      "region": "TW",
+      "nameEn": "Bak Kut Pan",
+      "zhNameOfficial": "肉骨潘",
+      "zhNameTw": "肉骨潘",
+      "zhNameCn": "肉骨潘",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; osm_en_tag=1.00; phonetic=0.44; dist=5m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "ban-bo-99f658": {
       "upstreamHash": "e26634bf4c91",
@@ -211,6 +309,20 @@
       "confidence": 100,
       "evidence": "enwiki; wiki_en_sim=1.00; phonetic=0.63",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "black-faced-spoonbill-canteen-06b11c": {
+      "upstreamHash": "2ad8a1cd5bde",
+      "region": "TW",
+      "nameEn": "Black-faced Spoonbill Canteen",
+      "zhNameOfficial": "黑琵食堂",
+      "zhNameTw": "黑琵食堂",
+      "zhNameCn": "黑琵食堂",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 92,
+      "evidence": "phone_match; phone_colocated; dist=13m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "blackswan-f5f05f": {
       "upstreamHash": "7e425ecd5e7b",
@@ -338,6 +450,20 @@
       "evidence": "phone_match; phone_colocated; phonetic=0.69; dist=22m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "chao-ming-5f9e4a": {
+      "upstreamHash": "3eeacc39f9c4",
+      "region": "TW",
+      "nameEn": "Chao Ming",
+      "zhNameOfficial": "興隆居早餐",
+      "zhNameTw": "興隆居早餐",
+      "zhNameCn": "兴隆居早餐",
+      "isEnglishOfficial": false,
+      "status": "needs_review",
+      "source": "osm_overpass",
+      "confidence": 70,
+      "evidence": "phonetic=0.82; geo_phonetic_lock; dist=52m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "chao-shang-chao-1244756-2c4ddf": {
       "upstreamHash": "b81b2c300a56",
       "region": "CN",
@@ -422,6 +548,34 @@
       "evidence": "domain_match; phonetic=0.82; own_site_meta",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "chi-chia-chuang-changchun-road-7bc375": {
+      "upstreamHash": "b4632fe464b3",
+      "region": "TW",
+      "nameEn": "Chi Chia Chuang (Changchun Road)",
+      "zhNameOfficial": "雞家莊",
+      "zhNameTw": "雞家莊",
+      "zhNameCn": "鸡家庄",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.69; dist=9m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "chi-yuan-8a0623": {
+      "upstreamHash": "7cfa830f0d55",
+      "region": "TW",
+      "nameEn": "Chi Yuan",
+      "zhNameOfficial": "奇園自然料理",
+      "zhNameTw": "奇園自然料理",
+      "zhNameCn": "奇园自然料理",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.40; dist=20m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "chia-i-e66ed8": {
       "upstreamHash": "6dbd8e6d772c",
       "region": "TW",
@@ -462,7 +616,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "cho-a38211": {
       "upstreamHash": "13b78df0912e",
@@ -476,7 +630,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "chowa-56ab74": {
       "upstreamHash": "dd42b0cc324e",
@@ -490,7 +644,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "chuan-fu-1217253-f9c1e6": {
       "upstreamHash": "ec93e0b879a9",
@@ -532,7 +686,7 @@
       "source": "hk_fehd",
       "confidence": 57,
       "evidence": "addr_exact_road_num; phonetic=0.74",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "chun-yu-garden-8598a7": {
       "upstreamHash": "0ed47afa3af6",
@@ -548,6 +702,34 @@
       "evidence": "domain_match; phonetic=0.79; own_site_meta",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "chung-chia-sheng-jian-bao-985418": {
+      "upstreamHash": "5d6d41d2adce",
+      "region": "TW",
+      "nameEn": "Chung Chia Sheng Jian Bao",
+      "zhNameOfficial": "鍾家原上海生煎包",
+      "zhNameTw": "鍾家原上海生煎包",
+      "zhNameCn": "钟家原上海生煎包",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "osm_en_tag=1.00; phonetic=0.71; dist=22m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "ciao-zai-tou-huang-s-braised-pork-rice-ciaotou-59265c": {
+      "upstreamHash": "a1d46a914c64",
+      "region": "TW",
+      "nameEn": "Ciao Zai Tou Huang's Braised Pork Rice (Ciaotou)",
+      "zhNameOfficial": "橋仔頭黃家肉燥飯",
+      "zhNameTw": "橋仔頭黃家肉燥飯",
+      "zhNameCn": "桥仔头黄家肉燥饭",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.63; dist=5m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "coast-1240760-2ee378": {
       "upstreamHash": "cfa83f6897b8",
       "region": "CN",
@@ -560,7 +742,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "country-kitchen-df8669": {
       "upstreamHash": "f728ef3cba4c",
@@ -590,6 +772,34 @@
       "evidence": "enwiki; wiki_en_sim=1.00; pinyin_exact=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "da-one-gone-lamb-59f8cf": {
+      "upstreamHash": "e6e2d3cb5e33",
+      "region": "TW",
+      "nameEn": "Da One Gone Lamb",
+      "zhNameOfficial": "大碗公",
+      "zhNameTw": "大碗公",
+      "zhNameCn": "大碗公",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "osm_en_tag=1.00; phonetic=0.55; dist=3m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "da-qiao-tou-tube-rice-pudding-b21ae5": {
+      "upstreamHash": "4d5f19038bc1",
+      "region": "TW",
+      "nameEn": "Da-Qiao-Tou Tube Rice Pudding (Yanping North Road)",
+      "zhNameOfficial": "大橋頭米糕",
+      "zhNameTw": "大橋頭米糕",
+      "zhNameCn": "大桥头米糕",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.62; dist=6m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "danny-s-steakhouse-1baa66": {
       "upstreamHash": "cd35b1bed672",
       "region": "TW",
@@ -604,6 +814,20 @@
       "evidence": "enwiki; wiki_en_sim=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "dark-palace-taiwanese-gourmet-6db301": {
+      "upstreamHash": "ec775cc0ac90",
+      "region": "TW",
+      "nameEn": "Dark Palace Taiwanese Gourmet",
+      "zhNameOfficial": "黑殿飯店(黑店)創始總店",
+      "zhNameTw": "黑殿飯店(黑店)創始總店",
+      "zhNameCn": "黑殿饭店(黑店)创始总店",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "osm_en_tag=1.00; dist=8m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "dasuke-620322": {
       "upstreamHash": "b9447e96a785",
       "region": "TW",
@@ -616,7 +840,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "de-dian-75916e": {
       "upstreamHash": "2d98dc5c3e65",
@@ -674,6 +898,20 @@
       "evidence": "domain_match; phonetic=1.00; own_site_meta",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "dongmen-rice-noodle-soup-28d463": {
+      "upstreamHash": "282671f37def",
+      "region": "TW",
+      "nameEn": "Dongmen Rice Noodle Soup",
+      "zhNameOfficial": "東門米粉攤",
+      "zhNameTw": "東門米粉攤",
+      "zhNameCn": "东门米粉摊",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.52; dist=10m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "dragon-inn-ea317a": {
       "upstreamHash": "97aa5ddf6e76",
       "region": "HK",
@@ -686,7 +924,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "dragons-den-81198c": {
       "upstreamHash": "58f94817e988",
@@ -784,7 +1022,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "feng-no-seafood-64feed": {
       "upstreamHash": "18f877786435",
@@ -812,7 +1050,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "fisholic-north-point-b1aaac": {
       "upstreamHash": "1afea64c8c70",
@@ -840,7 +1078,21 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "fleur-de-sel-1188695-999fb6": {
+      "upstreamHash": "746c57c2e89a",
+      "region": "TW",
+      "nameEn": "Fleur de Sel",
+      "zhNameOfficial": "鹽之華",
+      "zhNameTw": "鹽之華",
+      "zhNameCn": "盐之华",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 92,
+      "evidence": "phone_match; phone_colocated; dist=44m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "fleurs-et-festin-58e963": {
       "upstreamHash": "52c8f903cefe",
@@ -982,6 +1234,20 @@
       "evidence": "domain_match; phonetic=0.55; own_site_meta",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "fu-kuei-ting-fb25a2": {
+      "upstreamHash": "22946852f374",
+      "region": "TW",
+      "nameEn": "Fu Kuei Ting",
+      "zhNameOfficial": "富貴亭",
+      "zhNameTw": "富貴亭",
+      "zhNameCn": "富贵亭",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "osm_en_tag=1.00; phonetic=1.00; geo_phonetic_lock; dist=7m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "fu-rong-huang-851575": {
       "upstreamHash": "22de7b2a085f",
       "region": "CN",
@@ -995,6 +1261,20 @@
       "confidence": 100,
       "evidence": "enwiki; wiki_en_sim=1.00; pinyin_exact=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "fujin-tree-taiwanese-cuisine-champagne-songshan-be5fe0": {
+      "upstreamHash": "c4c7b9389363",
+      "region": "TW",
+      "nameEn": "Fujin Tree Taiwanese Cuisine & Champagne (Songshan)",
+      "zhNameOfficial": "富錦樹臺菜香檳",
+      "zhNameTw": "富錦樹臺菜香檳",
+      "zhNameCn": "富锦树台菜香槟",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 98,
+      "evidence": "osm_en_tag=1.00; phonetic=0.38; dist=12m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "furong-04ed61": {
       "upstreamHash": "e23799f99587",
@@ -1108,6 +1388,20 @@
       "evidence": "enwiki; wiki_en_sim=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "good-friend-cold-noodles-9cebc1": {
+      "upstreamHash": "e0c619ab843e",
+      "region": "TW",
+      "nameEn": "Good Friend Cold Noodles",
+      "zhNameOfficial": "好朋友涼麵",
+      "zhNameTw": "好朋友涼麵",
+      "zhNameCn": "好朋友凉面",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "osm_en_tag=1.00; dist=11m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "guiyu-61d95a": {
       "upstreamHash": "05526e7211f2",
       "region": "CN",
@@ -1121,6 +1415,34 @@
       "confidence": 100,
       "evidence": "enwiki; wiki_en_sim=1.00; phonetic=0.98",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "hai-shan-c09e6b": {
+      "upstreamHash": "c9d70cdcb33e",
+      "region": "TW",
+      "nameEn": "Hai Shan",
+      "zhNameOfficial": "海山魯肉飯",
+      "zhNameTw": "海山魯肉飯",
+      "zhNameCn": "海山鲁肉饭",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.82; geo_phonetic_lock; dist=18m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "hang-zhou-xiao-long-bao-da-an-0513d5": {
+      "upstreamHash": "42454b642420",
+      "region": "TW",
+      "nameEn": "Hang Zhou Xiao Long Bao (Da'an)",
+      "zhNameOfficial": "杭州小籠湯包",
+      "zhNameTw": "杭州小籠湯包",
+      "zhNameCn": "杭州小笼汤包",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "osm_en_tag=1.00; phonetic=0.95; geo_phonetic_lock; dist=14m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "happy-hwa-3258a7": {
       "upstreamHash": "d65bc112af67",
@@ -1162,7 +1484,7 @@
       "source": "tw_tourism_7779",
       "confidence": 73,
       "evidence": "phone_match; phonetic=0.57; dist=259m",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "heartwarming-prince-edward-908c18": {
       "upstreamHash": "e84fa64c2214",
@@ -1176,7 +1498,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "hibiki-seafood-d515af": {
       "upstreamHash": "324bc500d3e3",
@@ -1190,7 +1512,21 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "hing-kee-2e1259": {
+      "upstreamHash": "525b96b1a8ba",
+      "region": "HK",
+      "nameEn": "Hing Kee",
+      "zhNameOfficial": "江記燒鵝冰室",
+      "zhNameTw": "江記燒鵝冰室",
+      "zhNameCn": "江记烧鹅冰室",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.80; geo_phonetic_lock; dist=9m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "ho-chu-yuan-4499b2": {
       "upstreamHash": "5c65c348ab40",
@@ -1262,6 +1598,20 @@
       "evidence": "lic=2218809983; fehd_stem_exact=1.00; addr_road; phonetic=0.67",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "ho-to-tai-yuen-long-71a2d1": {
+      "upstreamHash": "54e7a3b32079",
+      "region": "HK",
+      "nameEn": "Ho To Tai",
+      "zhNameOfficial": "好到底麵家",
+      "zhNameTw": "好到底麵家",
+      "zhNameCn": "好到底面家",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "osm_en_tag=1.00; dist=16m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "hokkien-cuisine-a39364": {
       "upstreamHash": "94e1ed76baf0",
       "region": "CN",
@@ -1318,6 +1668,20 @@
       "evidence": "enwiki; wiki_en_sim=1.00; phonetic=0.75",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "hop-yik-tai-d8055c": {
+      "upstreamHash": "23f8ac3e2f40",
+      "region": "HK",
+      "nameEn": "Hop Yik Tai",
+      "zhNameOfficial": "合益泰小食",
+      "zhNameTw": "合益泰小食",
+      "zhNameCn": "合益泰小食",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; osm_en_tag=1.00; dist=14m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "hosu-0fbeca": {
       "upstreamHash": "4006caf45ded",
       "region": "TW",
@@ -1331,6 +1695,20 @@
       "confidence": 100,
       "evidence": "enwiki; wiki_en_sim=1.00; phonetic=0.60",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "house-of-dawn-24f21a": {
+      "upstreamHash": "dc8a1cbfd7df",
+      "region": "TW",
+      "nameEn": "House of Dawn",
+      "zhNameOfficial": "曙光居",
+      "zhNameTw": "曙光居",
+      "zhNameCn": "曙光居",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "osm_en_tag=1.00; dist=5m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "hsi-lo-tien-beef-soup-c27780": {
       "upstreamHash": "378f856192dc",
@@ -1346,6 +1724,20 @@
       "evidence": "phone_match; phonetic=0.78; dist=120m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "hsiao-cho-chih-chia-a5bbb5": {
+      "upstreamHash": "e8d42fbc0217",
+      "region": "TW",
+      "nameEn": "Hsiao Cho Chih Chia",
+      "zhNameOfficial": "小酌之家",
+      "zhNameTw": "小酌之家",
+      "zhNameCn": "小酌之家",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.79; geo_phonetic_lock; dist=16m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "hsiao-wang-steamed-minced-pork-with-pickles-in-b-7ac6db": {
       "upstreamHash": "d65d06f8079d",
       "region": "TW",
@@ -1354,11 +1746,25 @@
       "zhNameTw": "小王煮瓜",
       "zhNameCn": "小王煮瓜",
       "isEnglishOfficial": false,
-      "status": "needs_review",
-      "source": "official_website",
-      "confidence": 73,
-      "evidence": "domain_match; phonetic=0.42; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "domain_match; osm_en_tag=1.00; phonetic=0.42; dist=16m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "hu-dong-beef-0229ca": {
+      "upstreamHash": "2201902dbdae",
+      "region": "TW",
+      "nameEn": "Hu Dong Beef",
+      "zhNameOfficial": "湖東牛肉館",
+      "zhNameTw": "湖東牛肉館",
+      "zhNameCn": "湖东牛肉馆",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.76; dist=5m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "huaiyang-delights-jingan-31ec08": {
       "upstreamHash": "563141693cd3",
@@ -1388,6 +1794,20 @@
       "evidence": "enwiki; wiki_en_sim=1.00; pinyin_exact=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "huang-chi-lu-rou-fan-cc0b40": {
+      "upstreamHash": "b3ac55fffa7d",
+      "region": "TW",
+      "nameEn": "Huang Chi Lu Rou Fan",
+      "zhNameOfficial": "黃記滷肉飯",
+      "zhNameTw": "黃記滷肉飯",
+      "zhNameCn": "黄记卤肉饭",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.88; geo_phonetic_lock; dist=6m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "huang-chia-shrimp-roll-8b29e3": {
       "upstreamHash": "530b0d8bc88c",
       "region": "TW",
@@ -1401,6 +1821,20 @@
       "confidence": 100,
       "evidence": "phone_match; phone_colocated; phonetic=0.42; dist=7m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "hung-chi-rice-shop-8075d7": {
+      "upstreamHash": "1c3675880b11",
+      "region": "TW",
+      "nameEn": "Hung Chi Rice Shop",
+      "zhNameOfficial": "弘記肉燥飯舖",
+      "zhNameTw": "弘記肉燥飯舖",
+      "zhNameCn": "弘记肉燥饭铺",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; osm_en_tag=1.00; phonetic=0.49; dist=20m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "hung-chin-8c1ed7": {
       "upstreamHash": "576a02245f09",
@@ -1442,7 +1876,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "i-m-teppanyaki-wine-7b4f98": {
       "upstreamHash": "98a372768934",
@@ -1540,7 +1974,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "ippoh-0fd142": {
       "upstreamHash": "e159803f4f04",
@@ -1555,6 +1989,20 @@
       "confidence": 95,
       "evidence": "lic=2218808184; fehd_stem_exact=1.00; addr_exact_road_num",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "jade-on-36-9d9281": {
+      "upstreamHash": "a5aa17af295e",
+      "region": "CN",
+      "nameEn": "Jade on 36",
+      "zhNameOfficial": "翡翠36餐厅",
+      "zhNameTw": "翡翠36餐廳",
+      "zhNameCn": "翡翠36餐厅",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "osm_en_tag=1.00; dist=61m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "jade-river-3a72a1": {
       "upstreamHash": "318c8bd3f2ec",
@@ -1596,7 +2044,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "jee-aa39ed": {
       "upstreamHash": "3cb78a3321d5",
@@ -1611,6 +2059,20 @@
       "confidence": 97,
       "evidence": "domain_match; phonetic=1.00; own_site_meta",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "jen-ho-yuan-e5800b": {
+      "upstreamHash": "e2717b9849ca",
+      "region": "TW",
+      "nameEn": "Jen Ho Yuan",
+      "zhNameOfficial": "人和園",
+      "zhNameTw": "人和園",
+      "zhNameCn": "人和园",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=1.00; geo_phonetic_lock; dist=12m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "ji-pin-court-260d1f": {
       "upstreamHash": "8b0b4f0472a0",
@@ -1736,7 +2198,35 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "joes-gangshan-5a43f7": {
+      "upstreamHash": "44e50d5a069a",
+      "region": "TW",
+      "nameEn": "Joes (Gangshan)",
+      "zhNameOfficial": "舊市羊肉",
+      "zhNameTw": "舊市羊肉",
+      "zhNameCn": "旧市羊肉",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 92,
+      "evidence": "phone_match; phone_colocated; dist=15m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "joy-vegetarian-restaurant-d78add": {
+      "upstreamHash": "0a19f093a3b0",
+      "region": "TW",
+      "nameEn": "Joy Vegetarian Restaurant",
+      "zhNameOfficial": "無憂素食",
+      "zhNameTw": "無憂素食",
+      "zhNameCn": "无忧素食",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 92,
+      "evidence": "phone_match; phone_colocated; dist=2m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "ju-xing-home-2b4a68": {
       "upstreamHash": "724d21bebbc9",
@@ -1752,6 +2242,20 @@
       "evidence": "domain_match; phonetic=0.67; own_site_meta",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "jui-cuisine-155202": {
+      "upstreamHash": "152ad38a9ef1",
+      "region": "TW",
+      "nameEn": "Jui Cuisine",
+      "zhNameOfficial": "瑞園食堂",
+      "zhNameTw": "瑞園食堂",
+      "zhNameCn": "瑞园食堂",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 98,
+      "evidence": "osm_en_tag=1.00; phonetic=0.43; dist=13m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "junto-110d17": {
       "upstreamHash": "42f44cc801ce",
       "region": "TW",
@@ -1765,6 +2269,20 @@
       "confidence": 100,
       "evidence": "domain_match; phonetic=1.00; own_site_jsonld",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "jyu-dim-f960b4": {
+      "upstreamHash": "4b6455755d37",
+      "region": "TW",
+      "nameEn": "Jyu Dim",
+      "zhNameOfficial": "寓點",
+      "zhNameTw": "寓點",
+      "zhNameCn": "寓点",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.50; dist=67m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "kam-s-roast-goose-c5c1a8": {
       "upstreamHash": "2db8d4393041",
@@ -1793,6 +2311,20 @@
       "confidence": 85,
       "evidence": "enwiki; wiki_en_sim=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "kau-kee-437c05": {
+      "upstreamHash": "1ee49337325c",
+      "region": "HK",
+      "nameEn": "Kau Kee",
+      "zhNameOfficial": "九記牛腩",
+      "zhNameTw": "九記牛腩",
+      "zhNameCn": "九记牛腩",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 98,
+      "evidence": "osm_en_tag=1.00; phonetic=0.42; dist=6m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "ken-an-ho-e24366": {
       "upstreamHash": "860c8b750b01",
@@ -1876,7 +2408,49 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "kou-gyu-rou-d8c3a9": {
+      "upstreamHash": "c66dee09cd72",
+      "region": "TW",
+      "nameEn": "Kou Gyu Rou",
+      "zhNameOfficial": "江牛樓",
+      "zhNameTw": "江牛樓",
+      "zhNameCn": "江牛楼",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 98,
+      "evidence": "osm_en_tag=1.00; phonetic=0.36; dist=3m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "kung-wo-tofu-d65481": {
+      "upstreamHash": "9076078a0881",
+      "region": "HK",
+      "nameEn": "Kung Wo Beancurd Factory",
+      "zhNameOfficial": "公和荳品廠",
+      "zhNameTw": "公和荳品廠",
+      "zhNameCn": "公和荳品厂",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "osm_en_tag=1.00; dist=12m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "kwan-kee-bamboo-noodles-cheung-sha-wan-f3e093": {
+      "upstreamHash": "4493bc47f4f7",
+      "region": "HK",
+      "nameEn": "Kwan Kee Bamboo Noodles",
+      "zhNameOfficial": "坤記竹昇麵",
+      "zhNameTw": "坤記竹昇麵",
+      "zhNameCn": "坤记竹升面",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 88,
+      "evidence": "osm_en_tag=1.00; phonetic=0.37; dist=77m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "l-atelier-de-joel-robuchon-a36e0f": {
       "upstreamHash": "7cd8ee68c6f9",
@@ -1906,6 +2480,20 @@
       "evidence": "wiki_en_sim=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "lai-ching-heen-abcb79": {
+      "upstreamHash": "3ecb78ffa50c",
+      "region": "HK",
+      "nameEn": "Lai Ching Heen",
+      "zhNameOfficial": "麗晶軒",
+      "zhNameTw": "麗晶軒",
+      "zhNameCn": "丽晶轩",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "osm_en_tag=1.00; phonetic=0.50; dist=14m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "lai-heen-559155-e2b17a": {
       "upstreamHash": "7a7e7ad62793",
       "region": "CN",
@@ -1920,6 +2508,20 @@
       "evidence": "enwiki; wiki_en_sim=1.00; phonetic=0.43",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "lai-kang-shan-f9d360": {
+      "upstreamHash": "1b2d357e4849",
+      "region": "TW",
+      "nameEn": "Lai Kang Shan",
+      "zhNameOfficial": "賴岡山羊肉",
+      "zhNameTw": "賴岡山羊肉",
+      "zhNameCn": "赖冈山羊肉",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.88; geo_phonetic_lock; dist=47m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "lao-dian-ginger-chicken-north-07338e": {
       "upstreamHash": "ece6efd71704",
       "region": "TW",
@@ -1933,6 +2535,20 @@
       "confidence": 83,
       "evidence": "domain_match; phonetic=0.51; own_site_meta",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "lao-shan-dong-homemade-noodles-adb10c": {
+      "upstreamHash": "8129dcc16880",
+      "region": "TW",
+      "nameEn": "Lao Shan Dong Homemade Noodles",
+      "zhNameOfficial": "老山東牛肉家常麵店",
+      "zhNameTw": "老山東牛肉家常麵店",
+      "zhNameCn": "老山东牛肉家常面店",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; osm_en_tag=1.00; phonetic=0.63; dist=25m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "lao-tou-pai-0a53e4": {
       "upstreamHash": "e18a5a2dc838",
@@ -1962,6 +2578,20 @@
       "evidence": "enwiki; wiki_en_sim=1.00; pinyin_exact=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "lau-sum-kee-fuk-wing-street-121ce8": {
+      "upstreamHash": "798c66360844",
+      "region": "HK",
+      "nameEn": "Lau Sum Kee (Fuk Wing Street)",
+      "zhNameOfficial": "劉森記麵家",
+      "zhNameTw": "劉森記麵家",
+      "zhNameCn": "刘森记面家",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "osm_en_tag=1.00; phonetic=0.59; dist=28m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "le-palais-02b613": {
       "upstreamHash": "d52cc4634508",
       "region": "TW",
@@ -1988,7 +2618,21 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "le-yeh-d0502d": {
+      "upstreamHash": "d24ef212279f",
+      "region": "TW",
+      "nameEn": "Le Yeh",
+      "zhNameOfficial": "樂也私廚",
+      "zhNameTw": "樂也私廚",
+      "zhNameCn": "乐也私厨",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.85; geo_phonetic_lock; dist=12m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "lei-garden-jinbao-tower-ce2265": {
       "upstreamHash": "e64266c31c92",
@@ -2087,6 +2731,20 @@
       "confidence": 93,
       "evidence": "enwiki; wiki_en_sim=1.00; phonetic=0.36",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "little-tree-food-da-an-road-e730db": {
+      "upstreamHash": "b916ed331ffa",
+      "region": "TW",
+      "nameEn": "Little Tree Food (Da'an Road)",
+      "zhNameOfficial": "小小樹食",
+      "zhNameTw": "小小樹食",
+      "zhNameCn": "小小树食",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; osm_en_tag=1.00; dist=6m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "liu-yuan-pavilion-f23caf": {
       "upstreamHash": "bfe6fc0aebbe",
@@ -2242,6 +2900,20 @@
       "evidence": "enwiki; wiki_en_sim=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "mai-mien-yen-tsai-04cece": {
+      "upstreamHash": "11375af0a159",
+      "region": "TW",
+      "nameEn": "Mai Mien Yen Tsai",
+      "zhNameOfficial": "賣麵炎仔 金泉小吃店",
+      "zhNameTw": "賣麵炎仔 金泉小吃店",
+      "zhNameCn": "卖面炎仔 金泉小吃店",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.83; geo_phonetic_lock; dist=6m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "maison-flo-d60ad9": {
       "upstreamHash": "be4d3ad4bd09",
       "region": "CN",
@@ -2254,7 +2926,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "mak-kee-689f04": {
       "upstreamHash": "c367f7dbba80",
@@ -2338,7 +3010,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "meet-the-bund-8f918f": {
       "upstreamHash": "bcfdd5946842",
@@ -2380,7 +3052,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "mercato-506693-d18e13": {
       "upstreamHash": "0c040db4ab30",
@@ -2394,7 +3066,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "mi-xun-teahouse-4811b3": {
       "upstreamHash": "cc6428c96dbe",
@@ -2568,15 +3240,15 @@
       "upstreamHash": "725441404970",
       "region": "TW",
       "nameEn": "Moon Pavilion",
-      "zhNameOfficial": "醉月樓",
-      "zhNameTw": "醉月樓",
-      "zhNameCn": "醉月楼",
+      "zhNameOfficial": "宮原眼科",
+      "zhNameTw": "宮原眼科",
+      "zhNameCn": "宫原眼科",
       "isEnglishOfficial": false,
       "status": "needs_review",
-      "source": "official_website",
-      "confidence": 65,
-      "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "source": "osm_overpass",
+      "confidence": 67,
+      "evidence": "domain_match; dist=8m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "moose-changning-992f2b": {
       "upstreamHash": "1a31fe18db52",
@@ -2620,6 +3292,20 @@
       "evidence": "enwiki; wiki_en_sim=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "mountain-and-sea-house-67c27b": {
+      "upstreamHash": "d697174f59b4",
+      "region": "TW",
+      "nameEn": "Mountain and Sea House",
+      "zhNameOfficial": "山海樓",
+      "zhNameTw": "山海樓",
+      "zhNameCn": "山海楼",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; domain_match; osm_en_tag=1.00; dist=2m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "mud-brick-house-91891d": {
       "upstreamHash": "a038bbbac0fb",
       "region": "TW",
@@ -2660,7 +3346,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "nagamoto-f6b55a": {
       "upstreamHash": "9703d6d1dbb7",
@@ -2684,11 +3370,11 @@
       "zhNameTw": "天然茶莊",
       "zhNameCn": "天然茶庄",
       "isEnglishOfficial": false,
-      "status": "needs_review",
-      "source": "official_website",
-      "confidence": 65,
-      "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; domain_match; dist=19m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "niou-jia-juang-76d691": {
       "upstreamHash": "0115885c3308",
@@ -2704,6 +3390,34 @@
       "evidence": "phone_match; phone_colocated; domain_match; phonetic=0.59; dist=26m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "niu-lao-da-8e0f74": {
+      "upstreamHash": "0154868f4265",
+      "region": "TW",
+      "nameEn": "NIU LAO DA (Zihciang 2nd Road)",
+      "zhNameOfficial": "牛老大涮牛肉",
+      "zhNameTw": "牛老大涮牛肉",
+      "zhNameCn": "牛老大涮牛肉",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "official_website",
+      "confidence": 97,
+      "evidence": "domain_match; phonetic=0.85; own_site_meta",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "no-name-noodles-5aaee5": {
+      "upstreamHash": "0eb88f64a9a1",
+      "region": "TW",
+      "nameEn": "No Name Noodles",
+      "zhNameOfficial": "上海未名酸梅湯麵點",
+      "zhNameTw": "上海未名酸梅湯麵點",
+      "zhNameCn": "上海未名酸梅汤面点",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; osm_en_tag=1.00; dist=3m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "noon-turnip-cake-5c087b": {
       "upstreamHash": "f2d606105cba",
       "region": "TW",
@@ -2718,6 +3432,20 @@
       "evidence": "phone_match; phone_colocated; dist=0m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "old-new-taiwanese-cuisine-jiuru-2nd-road-262036": {
+      "upstreamHash": "ff7bbd6fcbb4",
+      "region": "TW",
+      "nameEn": "Old New Taiwanese Cuisine (Jiuru 2nd Road)",
+      "zhNameOfficial": "老新臺菜",
+      "zhNameTw": "老新臺菜",
+      "zhNameCn": "老新台菜",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; osm_en_tag=1.00; dist=6m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "old-tower-2e9ad8": {
       "upstreamHash": "dbb8f029e547",
       "region": "CN",
@@ -2731,6 +3459,20 @@
       "confidence": 85,
       "evidence": "enwiki; wiki_en_sim=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "oretachi-no-nikuya-1195583-9a72a5": {
+      "upstreamHash": "7bd33a0f0607",
+      "region": "TW",
+      "nameEn": "Oretachi No Nikuya",
+      "zhNameOfficial": "俺達の肉屋",
+      "zhNameTw": "俺達の肉屋",
+      "zhNameCn": "俺达の肉屋",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "osm_en_tag=1.00; dist=4m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "oriental-sense-palate-9892ed": {
       "upstreamHash": "74fbd021e679",
@@ -2758,7 +3500,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "page-b751cf": {
       "upstreamHash": "3e7f7765852d",
@@ -2772,7 +3514,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "pang-s-kitchen-267285": {
       "upstreamHash": "fed0a8fec1b4",
@@ -2787,6 +3529,34 @@
       "confidence": 95,
       "evidence": "lic=2212814011; fehd_stem_exact=1.00; addr_exact_road_num",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "paris-1930-de-hideki-takayama-3a3322": {
+      "upstreamHash": "b88ebbf61e84",
+      "region": "TW",
+      "nameEn": "Paris 1930 de Hideki Takayama",
+      "zhNameOfficial": "巴賽麗廳",
+      "zhNameTw": "巴賽麗廳",
+      "zhNameCn": "巴赛丽厅",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 92,
+      "evidence": "phone_match; phone_colocated; dist=5m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "peach-blossom-2237cd": {
+      "upstreamHash": "143dbe1a9d12",
+      "region": "CN",
+      "nameEn": "The Peach Blossom (Yuexiu)",
+      "zhNameOfficial": "广州花园酒店",
+      "zhNameTw": "廣州花園酒店",
+      "zhNameCn": "广州花园酒店",
+      "isEnglishOfficial": false,
+      "status": "needs_review",
+      "source": "official_website",
+      "confidence": 65,
+      "evidence": "domain_match; own_site_meta",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "pedder-chinese-08824a": {
       "upstreamHash": "a7eb1fa8ad59",
@@ -2816,6 +3586,20 @@
       "evidence": "domain_match; phonetic=0.50; own_site_meta",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "peng-cheng-tang-736c1f": {
+      "upstreamHash": "d4ce222c856d",
+      "region": "TW",
+      "nameEn": "Peng Cheng Tang",
+      "zhNameOfficial": "彭城堂臺客料理",
+      "zhNameTw": "彭城堂臺客料理",
+      "zhNameCn": "彭城堂台客料理",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.83; geo_phonetic_lock; dist=10m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "piccola-enoteca-618f8e": {
       "upstreamHash": "de448c1ed469",
       "region": "TW",
@@ -2829,6 +3613,20 @@
       "confidence": 92,
       "evidence": "phone_match; phone_colocated; dist=2m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "po-jen-tang-0ac7ca": {
+      "upstreamHash": "ec370301183f",
+      "region": "TW",
+      "nameEn": "Po Jen Tang",
+      "zhNameOfficial": "博仁堂中藥舖",
+      "zhNameTw": "博仁堂中藥舖",
+      "zhNameCn": "博仁堂中药铺",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.57; dist=13m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "poetry-wine-9ad24a": {
       "upstreamHash": "d8baf3092071",
@@ -2856,7 +3654,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "principe-98e91d": {
       "upstreamHash": "ac94230564a8",
@@ -2940,7 +3738,21 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "rong-rong-yuan-fd8236": {
+      "upstreamHash": "142197ea3f97",
+      "region": "TW",
+      "nameEn": "Rong Rong Yuan",
+      "zhNameOfficial": "榮榮園浙寧餐廳",
+      "zhNameTw": "榮榮園浙寧餐廳",
+      "zhNameCn": "荣荣园浙宁餐厅",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.83; geo_phonetic_lock; dist=2m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "ru-yuan-1246197-2096e7": {
       "upstreamHash": "4499fd1c4330",
@@ -3010,7 +3822,35 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "saffron-0b740c": {
+      "upstreamHash": "1315d72dcbde",
+      "region": "TW",
+      "nameEn": "Saffron Fine Indian Cuisine",
+      "zhNameOfficial": "番紅花印度美饌",
+      "zhNameTw": "番紅花印度美饌",
+      "zhNameCn": "番红花印度美馔",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "osm_en_tag=1.00; dist=49m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "sansan-bistro-ee9965": {
+      "upstreamHash": "9723ba891b5a",
+      "region": "TW",
+      "nameEn": "Sansan Bistro",
+      "zhNameOfficial": "弎弎川酒",
+      "zhNameTw": "弎弎川酒",
+      "zhNameCn": "弎弎川酒",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.72; dist=5m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "sate-house-9def87": {
       "upstreamHash": "a16ce7f4b6a4",
@@ -3024,7 +3864,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "saya-3bd11e": {
       "upstreamHash": "2753e12bc920",
@@ -3136,7 +3976,7 @@
       "source": "official_website",
       "confidence": 73,
       "evidence": "domain_match; phonetic=0.35; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "she-wong-hei-78cc02": {
       "upstreamHash": "a4ef21f2f423",
@@ -3151,6 +3991,20 @@
       "confidence": 100,
       "evidence": "lic=2212821077; fehd_stem_exact=1.00; addr_exact_road_num; phonetic=0.80",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "she-wong-leung-197d8b": {
+      "upstreamHash": "f305945995fd",
+      "region": "HK",
+      "nameEn": "She Wong Leung",
+      "zhNameOfficial": "蛇王良",
+      "zhNameTw": "蛇王良",
+      "zhNameCn": "蛇王良",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "pinyin_exact=0.98; geo_pinyin_lock; dist=34m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "sheng-yong-xing-937b1a": {
       "upstreamHash": "33b9593f1ad4",
@@ -3194,6 +4048,34 @@
       "evidence": "domain_match; phonetic=0.85; own_site_meta",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "shian-jeng-shrimp-bawan-994d4c": {
+      "upstreamHash": "045ae206e954",
+      "region": "TW",
+      "nameEn": "Shian Jeng Shrimp Bawan",
+      "zhNameOfficial": "鮮蒸肉圓",
+      "zhNameTw": "鮮蒸肉圓",
+      "zhNameCn": "鲜蒸肉圆",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 98,
+      "evidence": "osm_en_tag=1.00; phonetic=0.40; dist=1m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "shih-chia-big-rice-ball-02b3cd": {
+      "upstreamHash": "cac436e5eaac",
+      "region": "TW",
+      "nameEn": "Shih Chia Big Rice Ball",
+      "zhNameOfficial": "施家湯圓",
+      "zhNameTw": "施家湯圓",
+      "zhNameCn": "施家汤圆",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 92,
+      "evidence": "phone_match; phone_colocated; dist=26m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "shin-yeh-taiwanese-cuisine-8047eb": {
       "upstreamHash": "eba5a793ee1c",
       "region": "TW",
@@ -3206,21 +4088,21 @@
       "source": "official_website",
       "confidence": 73,
       "evidence": "domain_match; phonetic=0.41; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "shin-yeh-taiwanese-delight-nangang-6d2236": {
       "upstreamHash": "c50fc92647ef",
       "region": "TW",
       "nameEn": "Shin Yeh Taiwanese Delight (Nangang)",
-      "zhNameOfficial": "欣葉小聚",
-      "zhNameTw": "欣葉小聚",
-      "zhNameCn": "欣叶小聚",
+      "zhNameOfficial": "金爸爸",
+      "zhNameTw": "金爸爸",
+      "zhNameCn": "金爸爸",
       "isEnglishOfficial": false,
       "status": "needs_review",
-      "source": "official_website",
-      "confidence": 65,
-      "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "source": "osm_overpass",
+      "confidence": 67,
+      "evidence": "domain_match; dist=44m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "shin-yeh-taiwanese-signature-1cb1a7": {
       "upstreamHash": "a45d9f5c9c1a",
@@ -3234,7 +4116,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "shing-peng-lai-a32129": {
       "upstreamHash": "8a66f44ccabb",
@@ -3290,7 +4172,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "shou-wu-eat-b9ebb4": {
       "upstreamHash": "b310bced68ba",
@@ -3310,15 +4192,29 @@
       "upstreamHash": "b97c63bfac8a",
       "region": "TW",
       "nameEn": "MoonMoonFood (Qingdao East Road)",
-      "zhNameOfficial": "雙月食品社",
-      "zhNameTw": "雙月食品社",
-      "zhNameCn": "双月食品社",
+      "zhNameOfficial": "雙月",
+      "zhNameTw": "雙月",
+      "zhNameCn": "双月",
       "isEnglishOfficial": false,
-      "status": "needs_review",
-      "source": "official_website",
-      "confidence": 65,
-      "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "osm_en_tag=1.00; dist=107m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "shum-shum-desserts-089271": {
+      "upstreamHash": "0a28409edc37",
+      "region": "HK",
+      "nameEn": "Shum Shum Desserts",
+      "zhNameOfficial": "深深甜品",
+      "zhNameTw": "深深甜品",
+      "zhNameCn": "深深甜品",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "osm_en_tag=1.00; dist=10m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "shun-te-beef-soup-f09fdc": {
       "upstreamHash": "8df284d3fdb6",
@@ -3346,7 +4242,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "silver-pot-529aae": {
       "upstreamHash": "8c2ebf6eed7f",
@@ -3375,6 +4271,20 @@
       "confidence": 85,
       "evidence": "enwiki; wiki_en_sim=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "sister-wah-tin-hau-4ed4b5": {
+      "upstreamHash": "eb874c02d39a",
+      "region": "HK",
+      "nameEn": "Sister Wah",
+      "zhNameOfficial": "華姐清湯腩",
+      "zhNameTw": "華姐清湯腩",
+      "zhNameCn": "华姐清汤腩",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 98,
+      "evidence": "osm_en_tag=1.00; phonetic=0.41; dist=21m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "small-park-danzai-noodles-fc1eba": {
       "upstreamHash": "e88a2ff44706",
@@ -3474,6 +4384,20 @@
       "evidence": "domain_match; phonetic=0.67; own_site_meta",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "sung-chu-yuan-736f78": {
+      "upstreamHash": "f1af94673e4c",
+      "region": "TW",
+      "nameEn": "Sung Chu Yuan",
+      "zhNameOfficial": "松竹園",
+      "zhNameTw": "松竹園",
+      "zhNameCn": "松竹园",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "pinyin_exact=0.98; geo_pinyin_lock; dist=24m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "superman-cf562b": {
       "upstreamHash": "d4c2633e4cd2",
       "region": "TW",
@@ -3486,7 +4410,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "sur-8a96f9": {
       "upstreamHash": "bf31792aa769",
@@ -3698,6 +4622,20 @@
       "evidence": "domain_match; phonetic=0.50; own_site_meta",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "tai-wing-wah-89551a": {
+      "upstreamHash": "0f9cd3045ee4",
+      "region": "HK",
+      "nameEn": "Tai Wing Wah",
+      "zhNameOfficial": "大榮華酒樓",
+      "zhNameTw": "大榮華酒樓",
+      "zhNameCn": "大荣华酒楼",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "osm_en_tag=1.00; phonetic=0.88; geo_phonetic_lock; dist=40m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "taian-table-1195975-69c130": {
       "upstreamHash": "80dba7ef864a",
       "region": "CN",
@@ -3739,6 +4677,20 @@
       "confidence": 100,
       "evidence": "wiki_en_sim=1.00; phonetic=0.63",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "talking-heads-ee0e5a": {
+      "upstreamHash": "9ed8aa72e835",
+      "region": "TW",
+      "nameEn": "Talking Heads",
+      "zhNameOfficial": "巷子龍家常菜",
+      "zhNameTw": "巷子龍家常菜",
+      "zhNameCn": "巷子龙家常菜",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 92,
+      "evidence": "phone_match; phone_colocated; dist=2m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "tang-tsao-yuan-b54f07": {
       "upstreamHash": "923f976870ce",
@@ -3866,6 +4818,20 @@
       "evidence": "enwiki; wiki_en_sim=1.00; phonetic=0.72",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "three-wheels-1fc26a": {
+      "upstreamHash": "2727f14dae1e",
+      "region": "TW",
+      "nameEn": "Three Wheels",
+      "zhNameOfficial": "三輪的店",
+      "zhNameTw": "三輪的店",
+      "zhNameCn": "三轮的店",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 92,
+      "evidence": "phone_match; phone_colocated; dist=3m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "tien-hsia-san-chueh-e7110d": {
       "upstreamHash": "3cf1c19d2fdf",
       "region": "TW",
@@ -3950,6 +4916,34 @@
       "evidence": "enwiki; wiki_en_sim=1.00; pinyin_exact=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "trusty-congee-king-wan-chai-1f1a24": {
+      "upstreamHash": "b30538fcb9e8",
+      "region": "HK",
+      "nameEn": "Trusty Congee King (Wan Chai)",
+      "zhNameOfficial": "靠得住",
+      "zhNameTw": "靠得住",
+      "zhNameCn": "靠得住",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; osm_en_tag=1.00; dist=3m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "tsim-chai-kee-wellington-street-aba059": {
+      "upstreamHash": "1537faa57387",
+      "region": "HK",
+      "nameEn": "Tsim Chai Kee (Wellington Street)",
+      "zhNameOfficial": "沾仔記",
+      "zhNameTw": "沾仔記",
+      "zhNameCn": "沾仔记",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "osm_en_tag=1.00; phonetic=0.67; dist=7m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "tsou-chi-cai-bao-zhongzheng-road-255d2a": {
       "upstreamHash": "a298af7b8018",
       "region": "TW",
@@ -3963,6 +4957,20 @@
       "confidence": 100,
       "evidence": "phone_match; phone_colocated; phonetic=0.75; dist=3m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "tsui-feng-yuan-20d1fa": {
+      "upstreamHash": "d1fed63d36f5",
+      "region": "TW",
+      "nameEn": "Tsui Feng Yuan",
+      "zhNameOfficial": "醉楓園小館",
+      "zhNameTw": "醉楓園小館",
+      "zhNameCn": "醉枫园小馆",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.88; geo_phonetic_lock; dist=9m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "tu-pang-836947": {
       "upstreamHash": "f7f66750ea19",
@@ -3992,19 +5000,33 @@
       "evidence": "enwiki; wiki_en_sim=1.00; phonetic=0.35",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "unnamed-clay-oven-roll-6b685b": {
+      "upstreamHash": "3633f9e4fdae",
+      "region": "TW",
+      "nameEn": "Unnamed Clay Oven Roll",
+      "zhNameOfficial": "無名焼きパン",
+      "zhNameTw": "無名焼きパン",
+      "zhNameCn": "无名焼きパン",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "osm_en_tag=1.00; dist=2m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "uosho-14c4ed": {
       "upstreamHash": "1db958453059",
       "region": "TW",
       "nameEn": "Uosho",
-      "zhNameOfficial": "埼玉でうなぎのことなら蓮田・大宮にある魚莊",
-      "zhNameTw": "埼玉でうなぎのことなら蓮田・大宮にある魚莊",
-      "zhNameCn": "埼玉でうなぎのことなら莲田・大宫にある鱼庄",
+      "zhNameOfficial": "魚庒",
+      "zhNameTw": "魚庒",
+      "zhNameCn": "鱼庒",
       "isEnglishOfficial": false,
-      "status": "needs_review",
-      "source": "official_website",
-      "confidence": 65,
-      "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; domain_match; dist=14m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "wan-guo-chun-garden-restaurant-a4a707": {
       "upstreamHash": "2f801e14a599",
@@ -4018,7 +5040,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "wan-wan-1244990-1d331c": {
       "upstreamHash": "e84653fa272f",
@@ -4034,6 +5056,20 @@
       "evidence": "phone_match; phone_colocated; phonetic=0.80; geo_phonetic_lock; dist=20m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "wang-fu-central-b569be": {
+      "upstreamHash": "14a8060f7438",
+      "region": "HK",
+      "nameEn": "Wang Fu",
+      "zhNameOfficial": "王府",
+      "zhNameTw": "王府",
+      "zhNameCn": "王府",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "osm_en_tag=1.00; pinyin_exact=1.00; geo_pinyin_lock; dist=6m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "wang-jia-smoked-lamb-83ef5a": {
       "upstreamHash": "907332594abe",
       "region": "TW",
@@ -4046,7 +5082,21 @@
       "source": "tw_tourism_7779",
       "confidence": 63,
       "evidence": "phone_match; phonetic=0.47",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "wen-tao-b8b7a4": {
+      "upstreamHash": "51761c3e04c8",
+      "region": "TW",
+      "nameEn": "Wen Tao",
+      "zhNameOfficial": "溫叨古早味料理",
+      "zhNameTw": "溫叨古早味料理",
+      "zhNameCn": "温叨古早味料理",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.79; geo_phonetic_lock; dist=19m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "wenru-no-9-b02911": {
       "upstreamHash": "2f3394a46bd1",
@@ -4088,7 +5138,7 @@
       "source": "hk_fehd",
       "confidence": 63,
       "evidence": "addr_exact_road_num; pinyin_exact=0.98",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "wisca-haizhu-694cb2": {
       "upstreamHash": "47aa95cfb703",
@@ -4117,6 +5167,20 @@
       "confidence": 100,
       "evidence": "enwiki; wiki_en_sim=1.00; pinyin_exact=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "xiang-se-60ffbf": {
+      "upstreamHash": "344a697b257e",
+      "region": "TW",
+      "nameEn": "Xiang Se",
+      "zhNameOfficial": "香色",
+      "zhNameTw": "香色",
+      "zhNameCn": "香色",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 90,
+      "evidence": "pinyin_exact=1.00; geo_pinyin_lock; dist=4m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "xiao-bang-1999-399acb": {
       "upstreamHash": "f960eb044cdc",
@@ -4314,6 +5378,34 @@
       "evidence": "enwiki; wiki_en_sim=1.00; pinyin_exact=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "yakitori-wine-81cc0f": {
+      "upstreamHash": "7bbfd2ce1411",
+      "region": "TW",
+      "nameEn": "Torien Yakitori",
+      "zhNameOfficial": "鳥苑地雞燒",
+      "zhNameTw": "鳥苑地雞燒",
+      "zhNameCn": "鸟苑地鸡烧",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 92,
+      "evidence": "phone_match; phone_colocated; dist=7m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "yang-bao-bao-nanzih-4c8862": {
+      "upstreamHash": "20799e400e9d",
+      "region": "TW",
+      "nameEn": "Yang Bao Bao (Chaoming Road)",
+      "zhNameOfficial": "北平楊寶寶蒸餃",
+      "zhNameTw": "北平楊寶寶蒸餃",
+      "zhNameCn": "北平杨宝宝蒸饺",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.83; geo_phonetic_lock; dist=15m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "yang-mei-tu-chi-03df7a": {
       "upstreamHash": "17f3712c182d",
       "region": "TW",
@@ -4454,6 +5546,20 @@
       "evidence": "lic=2211809771; fehd_stem_exact=1.00; addr_exact_road_num; pinyin_exact=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "yi-jia-zi-e25536": {
+      "upstreamHash": "4ed2c503f1ac",
+      "region": "TW",
+      "nameEn": "Yi Jia Zi",
+      "zhNameOfficial": "一甲子餐飲",
+      "zhNameTw": "一甲子餐飲",
+      "zhNameCn": "一甲子餐饮",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.88; geo_phonetic_lock; dist=4m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "yi-long-court-d93a01": {
       "upstreamHash": "07c19af40e17",
       "region": "CN",
@@ -4468,6 +5574,20 @@
       "evidence": "enwiki; wiki_en_sim=1.00; phonetic=0.84",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "yi-wei-pin-77f455": {
+      "upstreamHash": "27cd9c5af6e4",
+      "region": "TW",
+      "nameEn": "Yi Wei Pin",
+      "zhNameOfficial": "一味品碗粿魚羹",
+      "zhNameTw": "一味品碗粿魚羹",
+      "zhNameCn": "一味品碗粿鱼羹",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.83; geo_phonetic_lock; dist=2m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
     "ying-jee-club-4f41d7": {
       "upstreamHash": "d514f9a20235",
       "region": "HK",
@@ -4481,6 +5601,20 @@
       "confidence": 100,
       "evidence": "lic=2218811722; fehd_stem_exact=1.00; addr_exact_road_num; phonetic=0.36",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "ying-wang-meatball-b2e90a": {
+      "upstreamHash": "e45b2cd01e2b",
+      "region": "TW",
+      "nameEn": "Ying Wang Meatball",
+      "zhNameOfficial": "鷹王肉圓",
+      "zhNameTw": "鷹王肉圓",
+      "zhNameCn": "鹰王肉圆",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "phone_match; phone_colocated; phonetic=0.62; dist=2m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "yong-52f405": {
       "upstreamHash": "4f9cf346a07e",
@@ -4663,6 +5797,20 @@
       "confidence": 86,
       "evidence": "inherited_from_brand=Yu Zhi Lan",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "yuan-fang-guabao-dcdfb4": {
+      "upstreamHash": "0d360a1f07ad",
+      "region": "TW",
+      "nameEn": "Yuan Fang Guabao",
+      "zhNameOfficial": "源芳刈包",
+      "zhNameTw": "源芳刈包",
+      "zhNameCn": "源芳刈包",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.79; geo_phonetic_lock; dist=39m",
+      "updatedAt": "2026-12-28T09:57:28.184Z"
     },
     "yuan-is-here-western-district-8b712e": {
       "upstreamHash": "c91488f1a110",
