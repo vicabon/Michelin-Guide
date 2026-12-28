@@ -486,15 +486,41 @@ export function solveBipartiteMatching(
   return matches.sort((a, b) => b.weight - a.weight);
 }
 
+const MICHELIN_BOILERPLATE_RE =
+  /^(可供訂位|線上訂位|預訂|立即預訂|book a table|reserve now|reserve|save|收藏|筆記|曾經到訪|保存|收藏夾|顯示更多|顯示更少|篩選|排序|地圖|列表|上一頁|下一頁|next|previous|cookie|探索米其林指南推薦名單|米其林指南|發現資訊過時.*)$/i;
+const MICHELIN_PRICE_CUISINE_RE = /^\${1,4}\s*[·•・]\s*.+$/;
+const MICHELIN_CITY_REGION_RE =
+  /^[A-Za-z][A-Za-z\s.'\-]{1,40},\s*(臺灣|台灣|Taiwan|香港|Hong Kong|中國大陸|China|中國|中国)$/i;
+const MICHELIN_PAGINATION_RE = /\d[\d,]*\s*[-–—]\s*\d[\d,]*\s*共\s*[\d,]+\s*個餐廳/;
+
 export function parseOfficialChineseListText(rawText: string): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
-  const parts = String(rawText || '')
-    .split(/[\r\n]+|[,，、;；]+/)
+  const lines = String(rawText || '')
+    .split(/[\r\n]+/)
     .map((s) => s.trim())
     .filter(Boolean);
 
+  const parts: string[] = [];
+  for (const line of lines) {
+    if (MICHELIN_BOILERPLATE_RE.test(line)) continue;
+    if (MICHELIN_PRICE_CUISINE_RE.test(line)) continue;
+    if (MICHELIN_CITY_REGION_RE.test(line)) continue;
+    if (MICHELIN_PAGINATION_RE.test(line)) continue;
+    if (/^\d{1,3}$/.test(line)) continue;
+    for (const seg of line.split(/[,，、;；]+/)) {
+      const t = seg.trim();
+      if (t) parts.push(t);
+    }
+  }
+
   for (let item of parts) {
+    if (MICHELIN_BOILERPLATE_RE.test(item)) continue;
+    if (MICHELIN_PRICE_CUISINE_RE.test(item)) continue;
+    if (MICHELIN_CITY_REGION_RE.test(item)) continue;
+    if (MICHELIN_PAGINATION_RE.test(item)) continue;
+    if (/^\d{1,3}$/.test(item)) continue;
+
     item = item
       .replace(/^[\s*\-•·‧▪▸>]+/, '')
       .replace(/^\d{1,3}[\.\)、]\s*/, '')
@@ -512,6 +538,7 @@ export function parseOfficialChineseListText(rawText: string): string[] {
       .trim();
 
     if (!item || item.length < 1 || item.length > 60) continue;
+    if (MICHELIN_BOILERPLATE_RE.test(item)) continue;
     if (seen.has(item)) continue;
     seen.add(item);
     out.push(item);
@@ -600,3 +627,204 @@ export function buildRegistryPatchFromMatches(
   }
   return { version: 1, updatedAt: now, entries };
 }
+
+export interface ParsedMichelinHtmlCard {
+  slug: string;
+  title: string;
+  href: string;
+  fromHeading: boolean;
+}
+
+export interface SlugCalibrationItem {
+  restaurant: RestaurantRecord;
+  slug: string;
+  officialName: string;
+  existingName: string;
+  isEnglishOfficial: boolean;
+  existingSource: 'override' | 'registry' | 'none';
+}
+
+export interface SlugCalibrationDiffResult {
+  newResolved: SlugCalibrationItem[];
+  diffs: SlugCalibrationItem[];
+  unchangedCount: number;
+  ignoredSlugs: string[];
+}
+
+const SKIP_ANCHOR_TEXT_RE =
+  /^(可供訂位|線上訂位|預訂|立即預訂|book a table|book now|book|reserve now|reserve|view|details|查看|了解更多|更多資訊|read more|save|收藏)$/i;
+
+/**
+ * Extracts the deterministic restaurant URL slug from a Michelin Guide link.
+ * Ignores hotel pages, listing pages, and query/hash fragments.
+ */
+export function extractMichelinRestaurantSlug(rawUrl: string): string | null {
+  const s = String(rawUrl || '').trim();
+  if (!s) return null;
+  if (/\/hotel(s)?\//i.test(s)) return null;
+  const m = s.match(/\/restaurant\/([^/?#"'\s<>]+)/i);
+  if (!m) return null;
+  try {
+    return decodeURIComponent(m[1]).trim().toLowerCase() || null;
+  } catch {
+    return m[1].trim().toLowerCase() || null;
+  }
+}
+
+function cleanExtractedCardTitle(raw: string): string {
+  const text = String(raw || '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!text || text.length > 100) return '';
+  if (SKIP_ANCHOR_TEXT_RE.test(text)) return '';
+  if (MICHELIN_BOILERPLATE_RE.test(text)) return '';
+  if (MICHELIN_PRICE_CUISINE_RE.test(text)) return '';
+  return text;
+}
+
+function decodeBasicHtmlEntities(s: string): string {
+  return s
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&#(\d+);/g, (_, code) => {
+      const n = Number.parseInt(code, 10);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : _;
+    });
+}
+
+/**
+ * Safely parses user-pasted clipboard `text/html` or user-saved `.html` listing pages
+ * entirely client-side (no network requests, no script execution).
+ * Prioritizes heading links (`h1-h4 a`) over cover/action links and deduplicates by slug.
+ */
+export function parseMichelinListingHtml(html: string): ParsedMichelinHtmlCard[] {
+  const source = String(html || '');
+  if (!source.trim()) return [];
+
+  const bySlug = new Map<string, ParsedMichelinHtmlCard>();
+  const register = (href: string, rawText: string, fromHeading: boolean) => {
+    const slug = extractMichelinRestaurantSlug(href);
+    if (!slug) return;
+    const title = cleanExtractedCardTitle(rawText);
+    if (!title) return;
+    const prev = bySlug.get(slug);
+    if (!prev || (fromHeading && !prev.fromHeading)) {
+      bySlug.set(slug, { slug, title, href, fromHeading });
+    }
+  };
+
+  if (typeof DOMParser !== 'undefined') {
+    const doc = new DOMParser().parseFromString(source, 'text/html');
+    // Pass 1: Heading links (card titles on Michelin Guide listings)
+    const headingLinks = doc.querySelectorAll(
+      'h1 a[href*="/restaurant/"], h2 a[href*="/restaurant/"], h3 a[href*="/restaurant/"], h4 a[href*="/restaurant/"]'
+    );
+    for (const a of headingLinks) {
+      const href = a.getAttribute('href') || '';
+      register(href, a.textContent || '', true);
+    }
+    // Pass 2: Any remaining anchor containing restaurant slug and non-boilerplate text
+    const allLinks = doc.querySelectorAll('a[href*="/restaurant/"]');
+    for (const a of allLinks) {
+      const href = a.getAttribute('href') || '';
+      const slug = extractMichelinRestaurantSlug(href);
+      if (!slug || bySlug.has(slug)) continue;
+      // Prefer inner heading if the card wraps the entire block in an <a>
+      const innerHeading = a.querySelector('h1, h2, h3, h4, .card__menu-content--title');
+      const rawText = innerHeading?.textContent || a.textContent || '';
+      register(href, rawText, Boolean(innerHeading));
+    }
+    return [...bySlug.values()];
+  }
+
+  // Non-DOM fallback (e.g. Node unit tests without jsdom)
+  const headingRe = /<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/gi;
+  const anchorRe = /<a\b[^>]*href=["']([^"']*\/restaurant\/[^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let hm: RegExpExecArray | null;
+  while ((hm = headingRe.exec(source)) !== null) {
+    const inner = hm[1];
+    anchorRe.lastIndex = 0;
+    const am = anchorRe.exec(inner);
+    if (am) {
+      const text = decodeBasicHtmlEntities(am[2].replace(/<[^>]+>/g, ' '));
+      register(am[1], text, true);
+    }
+  }
+  anchorRe.lastIndex = 0;
+  let am: RegExpExecArray | null;
+  while ((am = anchorRe.exec(source)) !== null) {
+    const text = decodeBasicHtmlEntities(am[2].replace(/<[^>]+>/g, ' '));
+    register(am[1], text, false);
+  }
+  return [...bySlug.values()];
+}
+
+/**
+ * Performs closed-set exact slug joining between loaded region restaurants and
+ * user-accumulated Michelin listing entries, splitting results into new fills vs diffs.
+ */
+export function buildSlugCalibrationDiff(
+  restaurants: RestaurantRecord[],
+  extractedBySlug: Record<string, string>,
+  overrides: Record<string, { customLocalName?: string } | undefined>
+): SlugCalibrationDiffResult {
+  const restBySlug = new Map<string, RestaurantRecord>();
+  for (const r of restaurants) {
+    const slug =
+      extractMichelinRestaurantSlug(r.michelinUrlLocal) ||
+      extractMichelinRestaurantSlug(r.michelinUrlEn);
+    if (slug && !restBySlug.has(slug)) {
+      restBySlug.set(slug, r);
+    }
+  }
+
+  const newResolved: SlugCalibrationItem[] = [];
+  const diffs: SlugCalibrationItem[] = [];
+  const ignoredSlugs: string[] = [];
+  let unchangedCount = 0;
+
+  for (const [slug, rawOfficial] of Object.entries(extractedBySlug)) {
+    const officialName = String(rawOfficial || '').trim();
+    if (!officialName) continue;
+    const r = restBySlug.get(slug.toLowerCase());
+    if (!r) {
+      ignoredSlugs.push(slug);
+      continue;
+    }
+
+    const overrideName = overrides[r.id]?.customLocalName?.trim() || '';
+    const registryName = r.nameZh?.trim() || '';
+    const existingName = overrideName || registryName;
+    const existingSource: 'override' | 'registry' | 'none' = overrideName
+      ? 'override'
+      : registryName
+        ? 'registry'
+        : 'none';
+    const isEnglishOfficial = !hasCjk(officialName);
+
+    const item: SlugCalibrationItem = {
+      restaurant: r,
+      slug,
+      officialName,
+      existingName,
+      isEnglishOfficial,
+      existingSource,
+    };
+
+    if (!existingName) {
+      newResolved.push(item);
+    } else if (existingName !== officialName) {
+      diffs.push(item);
+    } else {
+      unchangedCount++;
+    }
+  }
+
+  return { newResolved, diffs, unchangedCount, ignoredSlugs };
+}
+

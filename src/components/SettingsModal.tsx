@@ -298,6 +298,7 @@ export function SettingsModal({
             settings={settings}
             overrides={overrides}
             onSaveOverridesBatch={onSaveOverridesBatch}
+            onOverridesChanged={onOverridesChanged}
           />
         )}
 

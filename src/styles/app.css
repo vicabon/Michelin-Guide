@@ -1381,3 +1381,82 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============ Scheme 4: Local HTML Slug Calibrator ============ */
+.zh-calibrator-card {
+  border: 1px solid var(--border-strong, var(--border-hairline));
+  background: var(--bg-elevated, var(--bg-subtle));
+  border-radius: var(--radius-md, var(--radius-sm));
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zh-calibrator-drop {
+  border: 1.5px dashed var(--border-strong, #cbd5e1);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.zh-calibrator-drop--active {
+  border-color: var(--accent, #9b2335);
+  background: rgba(155, 35, 53, 0.05);
+}
+
+.zh-page-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.zh-page-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface, #fff);
+  color: var(--ink-primary, inherit);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.zh-page-chip:hover {
+  border-color: var(--accent, #9b2335);
+  color: var(--accent, #9b2335);
+}
+
+.zh-progress-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-hairline);
+  overflow: hidden;
+}
+
+.zh-progress-bar__fill {
+  height: 100%;
+  background: var(--accent, #9b2335);
+  transition: width 0.2s ease;
+}
+
+.zh-diff-old {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  font-size: 0.78rem;
+}
+
+.zh-diff-new {
+  font-weight: 600;
+  color: var(--ink-primary, inherit);
+}
+

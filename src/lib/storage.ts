@@ -178,6 +178,10 @@ export async function importUserDataJson(jsonText: string): Promise<number> {
             typeof item.customLocalName === 'string' ? item.customLocalName : undefined,
           customLocalAddress:
             typeof item.customLocalAddress === 'string' ? item.customLocalAddress : undefined,
+          customIsEnglishOfficial:
+            typeof item.customIsEnglishOfficial === 'boolean'
+              ? item.customIsEnglishOfficial
+              : undefined,
           placeId: typeof item.placeId === 'string' ? item.placeId : undefined,
           updatedAt: typeof item.updatedAt === 'string' ? item.updatedAt : new Date().toISOString(),
         });

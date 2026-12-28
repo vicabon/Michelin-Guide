@@ -1,11 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CheckCircle2,
+  ClipboardPaste,
   Download,
   ExternalLink,
+  FileCode2,
   Loader2,
   Sparkles,
   Trash2,
+  Upload,
   Wand2,
 } from 'lucide-react';
 import type {
@@ -18,8 +21,11 @@ import type {
 } from '../types/michelin';
 import { ALL_AWARD_TIERS, AWARD_META, DEFAULT_GEMINI_MODEL } from '../lib/constants';
 import { triggerFileDownload } from '../lib/export';
+import { exportUserDataJson, importUserDataJson } from '../lib/storage';
 import {
   buildRegistryPatchFromMatches,
+  buildSlugCalibrationDiff,
+  parseMichelinListingHtml,
   parseOfficialChineseListText,
   runZeroTokenBipartiteMatch,
   type BipartiteMatchItem,
@@ -30,12 +36,34 @@ interface ZhNameMatcherPanelProps {
   settings: ApiSettings;
   overrides: Record<string, UserRestaurantOverride>;
   onSaveOverridesBatch: (items: UserRestaurantOverride[]) => Promise<void>;
+  onOverridesChanged?: () => Promise<void>;
 }
 
-const REGION_META: Record<ZhRegionCode, { label: string; slug: string }> = {
-  TW: { label: '台灣（7 縣市）', slug: 'taiwan' },
-  HK: { label: '香港', slug: 'hong-kong-sar' },
-  CN: { label: '中國大陸（20 城）', slug: 'chinese-mainland' },
+const REGION_META: Record<
+  ZhRegionCode,
+  { label: string; slug: string; listingBaseUrl: string; listingPages: number; listingHint: string }
+> = {
+  TW: {
+    label: '台灣（7 縣市）',
+    slug: 'taiwan',
+    listingBaseUrl: 'https://guide.michelin.com/tw/zh_TW/selection/taiwan/restaurants',
+    listingPages: 10,
+    listingHint: '每頁 48 間（共 434 間），依序開第 1～10 頁按 Ctrl+A → Ctrl+C → 貼入下方即可 100% 依網址 slug 精準校對（也相容 ?q=%E5%8F%B0%E7%81%A3 頁面）。',
+  },
+  HK: {
+    label: '香港',
+    slug: 'hong-kong-sar',
+    listingBaseUrl: 'https://guide.michelin.com/hk/zh_HK/selection/hong-kong/restaurants',
+    listingPages: 5,
+    listingHint: '每頁 48 間，依序開第 1～5 頁複製貼入即可依 slug 精準校對。',
+  },
+  CN: {
+    label: '中國大陸（20 城）',
+    slug: 'chinese-mainland',
+    listingBaseUrl: 'https://guide.michelin.com/sg/zh_CN/restaurants',
+    listingPages: 1,
+    listingHint: '可自行在瀏覽器開啟中國大陸任一城市簡中列表頁，Ctrl+A → Ctrl+C 貼入即可依 slug 自動過濾與校對。',
+  },
 };
 
 const CLOSED_SET_SCHEMA = {
@@ -64,12 +92,24 @@ export function ZhNameMatcherPanel({
   settings,
   overrides,
   onSaveOverridesBatch,
+  onOverridesChanged,
 }: ZhNameMatcherPanelProps) {
+  const htmlFileInputRef = useRef<HTMLInputElement | null>(null);
+  const backupFileInputRef = useRef<HTMLInputElement | null>(null);
+
   const [region, setRegion] = useState<ZhRegionCode>('TW');
   const [cityFilter, setCityFilter] = useState('');
   const [awardFilter, setAwardFilter] = useState<AwardTier | ''>('');
   const [onlyUnresolved, setOnlyUnresolved] = useState(true);
   const [rawListText, setRawListText] = useState('');
+
+  // Scheme 4: Local HTML <slug> exact calibrator session state (never sent to server or repo)
+  const [accumulatedSlugs, setAccumulatedSlugs] = useState<Record<string, string>>({});
+  const [pasteBoxText, setPasteBoxText] = useState('');
+  const [dragActive, setDragActive] = useState(false);
+  const [unselectedIds, setUnselectedIds] = useState<Set<string>>(() => new Set());
+  const [calibratorTab, setCalibratorTab] = useState<'new' | 'diff'>('new');
+  const [calibratorMsg, setCalibratorMsg] = useState<string | null>(null);
 
   const [regionRecords, setRegionRecords] = useState<RestaurantRecord[]>([]);
   const [loadingRegion, setLoadingRegion] = useState(false);
@@ -93,6 +133,9 @@ export function ZhNameMatcherPanel({
     setMatches([]);
     setResidualRests([]);
     setResidualZh([]);
+    setAccumulatedSlugs({});
+    setUnselectedIds(new Set());
+    setCalibratorMsg(null);
     setAssistLimit(25);
     (async () => {
       try {
@@ -134,6 +177,147 @@ export function ZhNameMatcherPanel({
       return true;
     });
   }, [regionRecords, cityFilter, awardFilter, onlyUnresolved, overrides]);
+
+  const slugDiff = useMemo(() => {
+    return buildSlugCalibrationDiff(regionRecords, accumulatedSlugs, overrides);
+  }, [regionRecords, accumulatedSlugs, overrides]);
+
+  const ingestHtmlPayloads = (htmlList: string[], label: string) => {
+    setErrorMsg(null);
+    let parsedCards = 0;
+    const nextAdditions: Record<string, string> = {};
+    for (const html of htmlList) {
+      const cards = parseMichelinListingHtml(html);
+      parsedCards += cards.length;
+      for (const c of cards) {
+        nextAdditions[c.slug] = c.title;
+      }
+    }
+    const keys = Object.keys(nextAdditions);
+    if (keys.length === 0) {
+      return 0;
+    }
+    let addedCount = 0;
+    setAccumulatedSlugs((prev) => {
+      const merged = { ...prev };
+      for (const k of keys) {
+        if (!(k in merged)) addedCount++;
+        merged[k] = nextAdditions[k];
+      }
+      return merged;
+    });
+    setCalibratorMsg(
+      `${label}解析完成：讀取 ${parsedCards} 張卡片（新增 ${addedCount} 筆 slug，跨頁累計中）。`
+    );
+    return keys.length;
+  };
+
+  const handleCalibratorPaste = (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const html = e.clipboardData.getData('text/html');
+    const plain = e.clipboardData.getData('text/plain');
+    if (html && html.includes('/restaurant/')) {
+      e.preventDefault();
+      const count = ingestHtmlPayloads([html], '剪貼簿 HTML ');
+      setPasteBoxText('');
+      if (count > 0) return;
+    }
+    if (plain && plain.trim()) {
+      e.preventDefault();
+      setPasteBoxText('');
+      setRawListText((prev) => (prev.trim() ? `${prev.trim()}\n${plain.trim()}` : plain.trim()));
+      setCalibratorMsg(
+        '偵測到純文字剪貼內容（無 HTML 連結），已自動轉入下方「純文字拼音配對（Fallback）」欄位並濾除米其林卡片雜訊。'
+      );
+    }
+  };
+
+  const handleCalibratorFiles = async (fileList: FileList | null) => {
+    if (!fileList || fileList.length === 0) return;
+    const htmlFiles = [...fileList].filter(
+      (f) => /\.html?$/i.test(f.name) || f.type === 'text/html'
+    );
+    if (htmlFiles.length === 0) {
+      setErrorMsg('請選擇或拖曳 .html / .htm 網頁檔案。');
+      return;
+    }
+    try {
+      const contents = await Promise.all(htmlFiles.map((f) => f.text()));
+      const count = ingestHtmlPayloads(contents, `上傳 ${htmlFiles.length} 個 HTML 檔`);
+      if (count === 0) {
+        setErrorMsg('所選 HTML 檔中未找到任何米其林餐廳連結（/restaurant/）。請確認另存的頁面為餐廳列表頁。');
+      }
+    } catch (err) {
+      setErrorMsg(`讀取 HTML 檔失敗：${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      if (htmlFileInputRef.current) htmlFileInputRef.current.value = '';
+    }
+  };
+
+  const toggleCalibrationSelection = (id: string) => {
+    setUnselectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const handleApplySlugCalibration = async () => {
+    const selectedNew = slugDiff.newResolved.filter((item) => !unselectedIds.has(item.restaurant.id));
+    const selectedDiff = slugDiff.diffs.filter((item) => !unselectedIds.has(item.restaurant.id));
+    const targets = [...selectedNew, ...selectedDiff];
+    if (targets.length === 0) {
+      setErrorMsg('目前沒有已勾選可套用的校對項目。');
+      return;
+    }
+    const now = new Date().toISOString();
+    const items: UserRestaurantOverride[] = targets.map((t) => {
+      const existing = overrides[t.restaurant.id];
+      return {
+        restaurantId: t.restaurant.id,
+        bookmarked: Boolean(existing?.bookmarked),
+        note: existing?.note ?? '',
+        customLocalName: t.officialName,
+        customLocalAddress: existing?.customLocalAddress,
+        customIsEnglishOfficial: t.isEnglishOfficial,
+        placeId: existing?.placeId,
+        updatedAt: now,
+      };
+    });
+    await onSaveOverridesBatch(items);
+    setCalibratorMsg(
+      `已將 ${items.length} 筆官方校對結果套用至本機瀏覽器 IndexedDB（新增 ${selectedNew.length}、修正差異 ${selectedDiff.length}），僅存於本機個人使用，未上傳至公開 Repo。`
+    );
+  };
+
+  const handleExportPrivateBackup = async () => {
+    try {
+      const json = await exportUserDataJson();
+      triggerFileDownload(
+        `michelin-private-calibration-${new Date().toISOString().slice(0, 10)}.json`,
+        json,
+        'application/json'
+      );
+      setCalibratorMsg('已匯出個人本機備份 JSON（含收藏、筆記與本機校對名稱），可供換裝置匯入還原。');
+    } catch (err) {
+      setErrorMsg(`匯出失敗：${err instanceof Error ? err.message : String(err)}`);
+    }
+  };
+
+  const handleImportPrivateBackup = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const count = await importUserDataJson(text);
+      if (onOverridesChanged) await onOverridesChanged();
+      setCalibratorMsg(`已從個人備份 JSON 匯入 ${count} 筆本機資料至 IndexedDB。`);
+    } catch (err) {
+      setErrorMsg(`匯入失敗：${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      if (backupFileInputRef.current) backupFileInputRef.current.value = '';
+    }
+  };
 
   const handleRunZeroTokenMatch = async () => {
     setErrorMsg(null);
@@ -379,6 +563,259 @@ export function ZhNameMatcherPanel({
             ))}
           </select>
         </div>
+      </div>
+
+      {/* Scheme 4: Local HTML <slug> Exact Calibrator (0 Token, Client-side only, Private IndexedDB) */}
+      <div className="zh-calibrator-card">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, flexWrap: 'wrap' }}>
+          <div>
+            <div className="kv-item__label" style={{ margin: 0 }}>
+              <FileCode2 size={13} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+              官網列表 HTML <code>&lt;slug&gt;</code> 精準校對（0 Token・僅存本機）
+            </div>
+            <div className="form-help" style={{ marginTop: 3 }}>
+              {REGION_META[region].listingHint}
+              <br />
+              <strong>隱私與合規：</strong>零爬蟲、零後端請求、不繞過 WAF。校對結果<strong>僅寫入本機瀏覽器 IndexedDB</strong>（供個人自用），請勿將官網擷取名單提交至公開 GitHub Repo。
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn--sm"
+              onClick={handleExportPrivateBackup}
+              title="匯出個人本機 IndexedDB 備份（含收藏、筆記與校對名稱），可供換裝置還原"
+            >
+              <Download size={12} />
+              個人備份 JSON
+            </button>
+            <button
+              type="button"
+              className="btn btn--sm"
+              onClick={() => backupFileInputRef.current?.click()}
+            >
+              <Upload size={12} />
+              匯入備份
+            </button>
+            <input
+              ref={backupFileInputRef}
+              type="file"
+              accept="application/json"
+              className="sr-only"
+              onChange={handleImportPrivateBackup}
+            />
+          </div>
+        </div>
+
+        <div className="zh-page-chips">
+          <span className="form-help" style={{ margin: 0, fontWeight: 600 }}>快速開列表頁：</span>
+          {Array.from({ length: REGION_META[region].listingPages }, (_, idx) => {
+            const page = idx + 1;
+            const url =
+              page === 1
+                ? REGION_META[region].listingBaseUrl
+                : `${REGION_META[region].listingBaseUrl}/page/${page}`;
+            return (
+              <a
+                key={page}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="zh-page-chip"
+              >
+                <ExternalLink size={10} />
+                {REGION_META[region].listingPages === 1 ? '開啟列表' : `P${page}`}
+              </a>
+            );
+          })}
+        </div>
+
+        <div
+          className={`zh-calibrator-drop ${dragActive ? 'zh-calibrator-drop--active' : ''}`}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragActive(true);
+          }}
+          onDragLeave={() => setDragActive(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragActive(false);
+            void handleCalibratorFiles(e.dataTransfer.files);
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <label htmlFor="zh-html-paste" style={{ fontSize: '0.8rem', fontWeight: 600 }}>
+              <ClipboardPaste size={13} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+              在此按 Ctrl+V / ⌘+V 貼上整頁內容（自動讀取剪貼簿 HTML 連結）
+            </label>
+            <button
+              type="button"
+              className="btn btn--sm"
+              onClick={() => htmlFileInputRef.current?.click()}
+            >
+              <Upload size={12} />
+              批次上傳 .html 檔
+            </button>
+            <input
+              ref={htmlFileInputRef}
+              type="file"
+              accept=".html,.htm,text/html"
+              multiple
+              className="sr-only"
+              onChange={(e) => void handleCalibratorFiles(e.target.files)}
+            />
+          </div>
+          <textarea
+            id="zh-html-paste"
+            className="control-input zh-textarea"
+            style={{ minHeight: 58 }}
+            placeholder="打開上方米其林列表頁 → Ctrl+A 全選 → Ctrl+C 複製 → 點這裡按 Ctrl+V 貼上。重複貼完每一頁會自動跨頁累計並依 slug 去重；也可直接拖入 Ctrl+S 另存的 .html 檔。"
+            value={pasteBoxText}
+            onPaste={handleCalibratorPaste}
+            onChange={(e) => setPasteBoxText(e.target.value)}
+          />
+        </div>
+
+        {calibratorMsg && (
+          <div className="alert-banner alert-banner--info" style={{ marginBottom: 0 }}>
+            <CheckCircle2 size={14} />
+            <span>{calibratorMsg}</span>
+          </div>
+        )}
+
+        {Object.keys(accumulatedSlugs).length > 0 && (() => {
+          const matchedTotal =
+            slugDiff.newResolved.length + slugDiff.diffs.length + slugDiff.unchangedCount;
+          const totalInRegion = regionRecords.length || 1;
+          const pct = Math.min(100, Math.round((matchedTotal * 100) / totalInRegion));
+          const activeList = calibratorTab === 'new' ? slugDiff.newResolved : slugDiff.diffs;
+          const selectedNewCount = slugDiff.newResolved.filter(
+            (i) => !unselectedIds.has(i.restaurant.id)
+          ).length;
+          const selectedDiffCount = slugDiff.diffs.filter(
+            (i) => !unselectedIds.has(i.restaurant.id)
+          ).length;
+
+          return (
+            <>
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: 4, flexWrap: 'wrap', gap: 6 }}>
+                  <span>
+                    已累計匹配：<strong>{matchedTotal} / {regionRecords.length} 間（{pct}%）</strong>
+                    {' · '}新補齊 <strong>{slugDiff.newResolved.length}</strong>
+                    {' · '}差異待確認 <strong>{slugDiff.diffs.length}</strong>
+                    {' · '}完全一致 <strong>{slugDiff.unchangedCount}</strong>
+                    {slugDiff.ignoredSlugs.length > 0 && (
+                      <> · 略過非名單連結 {slugDiff.ignoredSlugs.length}</>
+                    )}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn--sm"
+                    onClick={() => {
+                      setAccumulatedSlugs({});
+                      setUnselectedIds(new Set());
+                      setCalibratorMsg('已清空跨頁累計暫存池。');
+                    }}
+                  >
+                    <Trash2 size={12} />
+                    清空暫存
+                  </button>
+                </div>
+                <div className="zh-progress-bar">
+                  <div className="zh-progress-bar__fill" style={{ width: `${pct}%` }} />
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <button
+                    type="button"
+                    className={`btn btn--sm ${calibratorTab === 'new' ? 'btn--primary' : ''}`}
+                    onClick={() => setCalibratorTab('new')}
+                  >
+                    新補齊（{slugDiff.newResolved.length}）
+                  </button>
+                  <button
+                    type="button"
+                    className={`btn btn--sm ${calibratorTab === 'diff' ? 'btn--primary' : ''}`}
+                    onClick={() => setCalibratorTab('diff')}
+                  >
+                    差異校對（{slugDiff.diffs.length}）
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  className="btn btn--sm btn--primary"
+                  disabled={selectedNewCount + selectedDiffCount === 0}
+                  onClick={() => void handleApplySlugCalibration()}
+                >
+                  套用已勾選至本機 IndexedDB（{selectedNewCount + selectedDiffCount} 筆）
+                </button>
+              </div>
+
+              {activeList.length > 0 ? (
+                <div className="zh-match-table-wrap">
+                  <table className="zh-match-table">
+                    <thead>
+                      <tr>
+                        <th style={{ width: 32 }}>選</th>
+                        <th>英文店名 / 城市</th>
+                        <th>{calibratorTab === 'new' ? '官網正式店名' : '現有名稱 → 官網正式店名'}</th>
+                        <th>類型</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {activeList.map((item) => {
+                        const checked = !unselectedIds.has(item.restaurant.id);
+                        return (
+                          <tr key={item.restaurant.id}>
+                            <td>
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => toggleCalibrationSelection(item.restaurant.id)}
+                                aria-label={`選取 ${item.restaurant.nameEn}`}
+                              />
+                            </td>
+                            <td>
+                              <div style={{ fontWeight: 600 }}>{item.restaurant.nameEn}</div>
+                              <div className="form-help" style={{ margin: 0 }}>
+                                {AWARD_META[item.restaurant.award].label} ·{' '}
+                                {item.restaurant.location.split(',')[0].trim()}
+                              </div>
+                            </td>
+                            <td>
+                              {calibratorTab === 'diff' && (
+                                <div className="zh-diff-old">
+                                  {item.existingName}
+                                  <span style={{ marginLeft: 4, fontSize: '0.7rem' }}>
+                                    ({item.existingSource === 'override' ? '本機' : '預設'})
+                                  </span>
+                                </div>
+                              )}
+                              <div className="zh-diff-new">{item.officialName}</div>
+                            </td>
+                            <td style={{ whiteSpace: 'nowrap', fontSize: '0.76rem' }}>
+                              {item.isEnglishOfficial ? '官方即外文' : '中文'}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="form-help" style={{ margin: 0 }}>
+                  {calibratorTab === 'new'
+                    ? '目前已累計的卡片中沒有未解的新補齊項目。'
+                    : '目前已累計的卡片與現有名稱完全一致，無差異！'}
+                </div>
+              )}
+            </>
+          );
+        })()}
       </div>
 
       <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem' }}>

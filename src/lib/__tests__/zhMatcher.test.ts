@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { pinyin } from 'pinyin-pro';
 import {
+  buildSlugCalibrationDiff,
   computePhoneticScore,
+  extractMichelinRestaurantSlug,
+  parseMichelinListingHtml,
   parseOfficialChineseListText,
   runZeroTokenBipartiteMatch,
   solveBipartiteMatching,
@@ -189,3 +192,136 @@ describe('bidirectional Traditional / Simplified Chinese search', () => {
     ).toBe(1);
   });
 });
+
+describe('Scheme 4: HTML slug extraction, parsing, and diff calibration', () => {
+  it('extracts lowercase restaurant slugs and ignores hotel URLs', () => {
+    expect(
+      extractMichelinRestaurantSlug(
+        'https://guide.michelin.com/tw/zh_TW/taipei-region/taipei/restaurant/yu-kapo-1198592?utm_source=x#top'
+      )
+    ).toBe('yu-kapo-1198592');
+    expect(
+      extractMichelinRestaurantSlug('/tw/zh_TW/taipei-region/taipei/restaurant/silks-house')
+    ).toBe('silks-house');
+    expect(
+      extractMichelinRestaurantSlug(
+        'https://guide.michelin.com/tw/zh_TW/taipei-region/taipei/hotel/palais-de-chine'
+      )
+    ).toBeNull();
+  });
+
+  it('parses Michelin listing HTML prioritizing heading text and skipping boilerplate/hotels', () => {
+    const html = `
+      <div class="card__menu">
+        <a href="/tw/zh_TW/taipei-region/taipei/restaurant/yu-kapo-1198592"><img alt="Yu Kapo" /></a>
+        <a href="/tw/zh_TW/taipei-region/taipei/restaurant/yu-kapo-1198592">可供訂位</a>
+        <h3 class="card__menu-content--title">
+          <a href="/tw/zh_TW/taipei-region/taipei/restaurant/yu-kapo-1198592">彧割烹</a>
+        </h3>
+      </div>
+      <div class="card__menu">
+        <h3><a href="/tw/zh_TW/taipei-region/taipei/restaurant/wok-by-o-bond">Wok by O&#39;BOND</a></h3>
+      </div>
+      <div class="card__hotel">
+        <h3><a href="/tw/zh_TW/taipei-region/taipei/hotel/regent-taipei">Regent Taipei</a></h3>
+      </div>
+    `;
+    const cards = parseMichelinListingHtml(html);
+    expect(cards).toHaveLength(2);
+    expect(cards.find((c) => c.slug === 'yu-kapo-1198592')?.title).toBe('彧割烹');
+    expect(cards.find((c) => c.slug === 'wok-by-o-bond')?.title).toBe("Wok by O'BOND");
+  });
+
+  it('splits accumulated slug entries into newResolved, diffs, unchangedCount, and ignoredSlugs', () => {
+    const base = {
+      addressEn: 'Taipei',
+      location: 'Taipei, Taiwan',
+      country: 'Taiwan',
+      cityKey: 'taipei' as const,
+      award: '1-star' as const,
+      greenStar: false,
+      price: '$$$' as const,
+      priceRaw: '$$$',
+      cuisinesEn: ['Contemporary'],
+      cuisinesLocal: ['現代菜'],
+      cuisinesZh: ['現代菜'],
+      lat: 25.05,
+      lng: 121.55,
+      phone: '',
+      websiteUrl: '',
+      michelinUrlEn: '',
+      facilities: [],
+      cashOnly: false,
+      descriptionEn: '',
+      inspectorDishesHintEn: '',
+    };
+    const rests: RestaurantRecord[] = [
+      {
+        ...base,
+        id: 'yu-kapo',
+        nameEn: 'Yu Kapo',
+        michelinUrlLocal: 'https://guide.michelin.com/tw/zh_TW/taipei-region/taipei/restaurant/yu-kapo-1198592',
+      },
+      {
+        ...base,
+        id: 'wok',
+        nameEn: "Wok by O'BOND",
+        michelinUrlLocal: 'https://guide.michelin.com/tw/zh_TW/taipei-region/taipei/restaurant/wok-by-o-bond',
+      },
+      {
+        ...base,
+        id: 'shinyeh',
+        nameEn: 'Shin Yeh Taiwanese Signature',
+        nameZh: '欣葉・鐘菜',
+        michelinUrlLocal: 'https://guide.michelin.com/tw/zh_TW/taipei-region/taipei/restaurant/shin-yeh-taiwanese-signature',
+      },
+      {
+        ...base,
+        id: 'le-palais',
+        nameEn: 'Le Palais',
+        nameZh: '頤宮',
+        michelinUrlLocal: 'https://guide.michelin.com/tw/zh_TW/taipei-region/taipei/restaurant/le-palais',
+      },
+    ];
+
+    const result = buildSlugCalibrationDiff(
+      rests,
+      {
+        'yu-kapo-1198592': '彧割烹',
+        'wok-by-o-bond': "Wok by O'BOND",
+        'shin-yeh-taiwanese-signature': '欣葉鐘菜',
+        'le-palais': '頤宮',
+        'some-other-region-carousel': '外區推薦店',
+      },
+      {}
+    );
+
+    expect(result.newResolved.map((i) => [i.restaurant.id, i.officialName, i.isEnglishOfficial])).toEqual([
+      ['yu-kapo', '彧割烹', false],
+      ['wok', "Wok by O'BOND", true],
+    ]);
+    expect(result.diffs.map((i) => [i.restaurant.id, i.existingName, i.officialName])).toEqual([
+      ['shinyeh', '欣葉・鐘菜', '欣葉鐘菜'],
+    ]);
+    expect(result.unchangedCount).toBe(1);
+    expect(result.ignoredSlugs).toEqual(['some-other-region-carousel']);
+  });
+
+  it('filters Michelin listing page boilerplate in plain-text fallback mode', () => {
+    const raw = `
+臺灣: 1-48 共 434 個餐廳
+可供訂位
+頤宮
+Taipei, 臺灣
+$$$ · 粵菜
+1
+2
+顯示更多
+彧割烹
+Taipei, 臺灣
+$$$$ · 日本菜
+`;
+    expect(parseOfficialChineseListText(raw)).toEqual(['頤宮', '彧割烹']);
+  });
+});
+

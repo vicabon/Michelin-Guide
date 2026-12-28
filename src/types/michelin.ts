@@ -270,6 +270,7 @@ export interface UserRestaurantOverride {
   note: string;
   customLocalName?: string;
   customLocalAddress?: string;
+  customIsEnglishOfficial?: boolean;
   placeId?: string;
   updatedAt: string;
 }
