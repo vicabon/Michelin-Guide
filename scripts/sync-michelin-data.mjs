@@ -343,10 +343,36 @@ const AWARD_SORT = {
   selected: 4,
 };
 
+async function fetchCsvWithRetry(url, attempts = 3) {
+  let lastErr = null;
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      const resp = await fetch(url, {
+        headers: { 'User-Agent': 'michelin-guide-explorer-sync/1.0' },
+        signal: AbortSignal.timeout(25000),
+      });
+      if (resp.ok) return resp;
+      lastErr = new Error(`HTTP ${resp.status}`);
+      if ((resp.status === 429 || resp.status >= 500) && i < attempts) {
+        await new Promise((r) => setTimeout(r, 2000 * i));
+        continue;
+      }
+      throw new Error(`Failed to fetch upstream CSV: HTTP ${resp.status}`);
+    } catch (err) {
+      lastErr = err;
+      if (i < attempts) {
+        await new Promise((r) => setTimeout(r, 2000 * i));
+        continue;
+      }
+    }
+  }
+  throw new Error(`Failed to fetch upstream CSV after ${attempts} attempts: ${lastErr?.message || lastErr}`);
+}
+
 async function main() {
   console.log(`Fetching upstream dataset from ${CSV_URL} ...`);
   const [csvResp, commitResp] = await Promise.all([
-    fetch(CSV_URL, { headers: { 'User-Agent': 'michelin-guide-explorer-sync/1.0' } }),
+    fetchCsvWithRetry(CSV_URL, 3),
     fetch(COMMIT_API_URL, {
       headers: {
         'User-Agent': 'michelin-guide-explorer-sync/1.0',
@@ -356,9 +382,6 @@ async function main() {
     }).catch(() => null),
   ]);
 
-  if (!csvResp.ok) {
-    throw new Error(`Failed to fetch upstream CSV: HTTP ${csvResp.status}`);
-  }
   const csvText = await csvResp.text();
   const rows = parseCsv(csvText);
   if (rows.length < 1000) {
