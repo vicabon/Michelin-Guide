@@ -963,13 +963,13 @@ export function evaluateZhCandidate(restaurant, candidate, pinyinFn) {
     score += 68;
     reasons.push(`osm_en_tag=${candidate.osmEnNameSim.toFixed(2)}`);
   }
-  if (
-    candidate.source === 'osm_overpass' &&
-    candidate.houseNumberMatch &&
+  const addrNumCorroborated =
+    Boolean(candidate.houseNumberMatch) &&
     distanceMeters !== null &&
     distanceMeters <= 60 &&
-    !isHotelAddr
-  ) {
+    !isHotelAddr &&
+    (phonetic.score >= 0.35 || (candidate.osmEnNameSim ?? 0) >= 0.7);
+  if (candidate.source === 'osm_overpass' && addrNumCorroborated) {
     score += 60;
     reasons.push('osm_addr_num');
   }
@@ -1061,11 +1061,7 @@ export function evaluateZhCandidate(restaurant, candidate, pinyinFn) {
       (candidate.osmEnStemSim ?? candidate.osmEnNameSim) >= 0.85 &&
       distanceMeters !== null &&
       distanceMeters <= 150) ||
-    (candidate.source === 'osm_overpass' &&
-      candidate.houseNumberMatch &&
-      distanceMeters !== null &&
-      distanceMeters <= 60 &&
-      !isHotelAddr) ||
+    (candidate.source === 'osm_overpass' && addrNumCorroborated) ||
     (phoneMatch &&
       !isSharedPhone &&
       (distanceMeters === null || distanceMeters <= 600 || phonetic.score >= 0.35)) ||

@@ -2046,20 +2046,6 @@
       "evidence": "domain_match; osm_en_tag=1.00; phonetic=0.42; dist=16m",
       "updatedAt": "2026-12-28T09:57:28.184Z"
     },
-    "hsiung-chi-scallion-pancake-3282fc": {
-      "upstreamHash": "89ea182e5f7c",
-      "region": "TW",
-      "nameEn": "Hsiung Chi Scallion Pancake",
-      "zhNameOfficial": "金名號 鹿野雞肉飯專賣",
-      "zhNameTw": "金名號 鹿野雞肉飯專賣",
-      "zhNameCn": "金名号 鹿野鸡肉饭专卖",
-      "isEnglishOfficial": false,
-      "status": "auto_high_conf",
-      "source": "osm_overpass",
-      "confidence": 82,
-      "evidence": "osm_addr_num; dist=39m",
-      "updatedAt": "2026-12-28T11:39:46.513Z"
-    },
     "hu-dong-beef-0229ca": {
       "upstreamHash": "af98d262b3ae",
       "region": "TW",
@@ -2788,20 +2774,6 @@
       "evidence": "phone_match; phone_colocated; phonetic=0.42; dist=6m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
-    "koichiro-1d77e1": {
-      "upstreamHash": "eca5566404c0",
-      "region": "TW",
-      "nameEn": "KOICHIRO",
-      "zhNameOfficial": "祥雲龍吟",
-      "zhNameTw": "祥雲龍吟",
-      "zhNameCn": "祥云龙吟",
-      "isEnglishOfficial": false,
-      "status": "auto_high_conf",
-      "source": "osm_overpass",
-      "confidence": 82,
-      "evidence": "osm_addr_num; dist=18m",
-      "updatedAt": "2026-12-28T11:39:46.513Z"
-    },
     "kou-gyu-rou-d8c3a9": {
       "upstreamHash": "c66dee09cd72",
       "region": "TW",
@@ -3446,20 +3418,6 @@
       "evidence": "phone_match; phone_colocated; domain_match; dist=12m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
-    "may-snow-hakka-food-840d7b": {
-      "upstreamHash": "8f521f3d84f6",
-      "region": "TW",
-      "nameEn": "May Snow Hakka Food",
-      "zhNameOfficial": "雅廚庭園餐廳",
-      "zhNameTw": "雅廚庭園餐廳",
-      "zhNameCn": "雅厨庭园餐厅",
-      "isEnglishOfficial": false,
-      "status": "auto_high_conf",
-      "source": "osm_overpass",
-      "confidence": 82,
-      "evidence": "osm_addr_num; dist=10m",
-      "updatedAt": "2026-12-28T11:39:46.513Z"
-    },
     "meet-the-bund-8f918f": {
       "upstreamHash": "bcfdd5946842",
       "region": "CN",
@@ -3712,20 +3670,6 @@
       "evidence": "phone_match; phone_colocated; dist=17m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
-    "moon-pavilion-ea8965": {
-      "upstreamHash": "ca5f4661a459",
-      "region": "TW",
-      "nameEn": "Moon Pavilion",
-      "zhNameOfficial": "宮原眼科",
-      "zhNameTw": "宮原眼科",
-      "zhNameCn": "宫原眼科",
-      "isEnglishOfficial": false,
-      "status": "auto_high_conf",
-      "source": "osm_overpass",
-      "confidence": 100,
-      "evidence": "domain_match; osm_addr_num; dist=8m",
-      "updatedAt": "2026-12-28T11:39:46.513Z"
-    },
     "moose-changning-992f2b": {
       "upstreamHash": "1a31fe18db52",
       "region": "CN",
@@ -3794,20 +3738,6 @@
       "source": "osm_overpass",
       "confidence": 100,
       "evidence": "phone_match; phone_colocated; osm_addr_num; dist=20m",
-      "updatedAt": "2026-12-28T11:39:46.513Z"
-    },
-    "mu-fan-bloom-f0c211": {
-      "upstreamHash": "001993467f0d",
-      "region": "TW",
-      "nameEn": "Mu Fan Bloom",
-      "zhNameOfficial": "白色小舖",
-      "zhNameTw": "白色小舖",
-      "zhNameCn": "白色小铺",
-      "isEnglishOfficial": false,
-      "status": "auto_high_conf",
-      "source": "osm_overpass",
-      "confidence": 82,
-      "evidence": "osm_addr_num; dist=8m",
       "updatedAt": "2026-12-28T11:39:46.513Z"
     },
     "mud-brick-house-91891d": {
@@ -4103,20 +4033,6 @@
       "confidence": 95,
       "evidence": "lic=2212814011; fehd_stem_exact=1.00; addr_exact_road_num",
       "updatedAt": "2026-12-28T09:53:11.529Z"
-    },
-    "paris-1930-de-hideki-takayama-3a3322": {
-      "upstreamHash": "54bf2fc90ffb",
-      "region": "TW",
-      "nameEn": "Paris 1930 de Hideki Takayama",
-      "zhNameOfficial": "巴賽麗廳",
-      "zhNameTw": "巴賽麗廳",
-      "zhNameCn": "巴赛丽厅",
-      "isEnglishOfficial": false,
-      "status": "auto_high_conf",
-      "source": "osm_overpass",
-      "confidence": 82,
-      "evidence": "shared_phone_ignored; osm_addr_num; dist=5m",
-      "updatedAt": "2026-12-28T11:39:46.513Z"
     },
     "peach-blossom-2237cd": {
       "upstreamHash": "143dbe1a9d12",
@@ -5154,20 +5070,6 @@
       "evidence": "domain_match; wikidata_en_sim=1.00; dist=17m",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
-    "sushi-touryuumon-62b60e": {
-      "upstreamHash": "b37adadeda39",
-      "region": "TW",
-      "nameEn": "Sushi Touryuumon",
-      "zhNameOfficial": "鍋",
-      "zhNameTw": "鍋",
-      "zhNameCn": "锅",
-      "isEnglishOfficial": false,
-      "status": "auto_high_conf",
-      "source": "osm_overpass",
-      "confidence": 82,
-      "evidence": "osm_addr_num; dist=11m",
-      "updatedAt": "2026-12-28T11:39:46.513Z"
-    },
     "sushi-wadatsumi-1197866-2b2b76": {
       "upstreamHash": "02b25d5be213",
       "region": "HK",
@@ -5742,20 +5644,6 @@
       "evidence": "osm_addr_num; dist=4m",
       "updatedAt": "2026-12-28T11:39:46.513Z"
     },
-    "wamaki-d841cd": {
-      "upstreamHash": "e962661cb362",
-      "region": "TW",
-      "nameEn": "Wamaki",
-      "zhNameOfficial": "義料.之外",
-      "zhNameTw": "義料.之外",
-      "zhNameCn": "义料.之外",
-      "isEnglishOfficial": false,
-      "status": "auto_high_conf",
-      "source": "osm_overpass",
-      "confidence": 82,
-      "evidence": "osm_addr_num; dist=18m",
-      "updatedAt": "2026-12-28T11:39:46.513Z"
-    },
     "wan-guo-chun-garden-restaurant-a4a707": {
       "upstreamHash": "2f801e14a599",
       "region": "CN",
@@ -5923,20 +5811,6 @@
       "confidence": 100,
       "evidence": "enwiki; wiki_en_sim=1.00; phonetic=0.82",
       "updatedAt": "2026-12-28T09:53:11.529Z"
-    },
-    "xie-shopkeeper-8f9544": {
-      "upstreamHash": "462959364bb7",
-      "region": "TW",
-      "nameEn": "Xie Shopkeeper",
-      "zhNameOfficial": "阿財牛肉湯",
-      "zhNameTw": "阿財牛肉湯",
-      "zhNameCn": "阿财牛肉汤",
-      "isEnglishOfficial": false,
-      "status": "auto_high_conf",
-      "source": "osm_overpass",
-      "confidence": 82,
-      "evidence": "osm_addr_num; dist=26m",
-      "updatedAt": "2026-12-28T11:39:46.513Z"
     },
     "xin-ji-b31982": {
       "upstreamHash": "58096821b4ba",
@@ -6664,20 +6538,6 @@
       "source": "osm_overpass",
       "confidence": 72,
       "evidence": "osm_addr_num; dist=51m",
-      "updatedAt": "2026-12-28T11:39:46.513Z"
-    },
-    "zai-13f538": {
-      "upstreamHash": "2b7ca89c8e79",
-      "region": "TW",
-      "nameEn": "zài",
-      "zhNameOfficial": "卡司複合式餐廳",
-      "zhNameTw": "卡司複合式餐廳",
-      "zhNameCn": "卡司复合式餐厅",
-      "isEnglishOfficial": false,
-      "status": "auto_high_conf",
-      "source": "osm_overpass",
-      "confidence": 82,
-      "evidence": "osm_addr_num; dist=5m",
       "updatedAt": "2026-12-28T11:39:46.513Z"
     },
     "zea-e22cbd": {
