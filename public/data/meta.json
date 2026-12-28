@@ -4,7 +4,7 @@
   "upstreamLicense": "MIT",
   "upstreamCommitSha": "ca4e182",
   "upstreamCommitDate": "2026-12-02T14:03:11Z",
-  "syncedAt": "2026-12-28T10:04:38.701Z",
+  "syncedAt": "2026-12-28T10:51:16.850Z",
   "totalGlobal": 20055,
   "totalCountries": 54,
   "priorityCities": [
@@ -6802,10 +6802,10 @@
     }
   ],
   "zhNameStats": {
-    "registryUpdatedAt": "2026-12-28T09:57:28.184Z",
+    "registryUpdatedAt": "2026-12-28T10:43:38.874Z",
     "totalTarget": 1611,
-    "resolvedTotal": 377,
-    "unresolvedTotal": 1234,
+    "resolvedTotal": 380,
+    "unresolvedTotal": 1231,
     "byRegion": {
       "TW": {
         "total": 434,
@@ -6814,12 +6814,12 @@
       },
       "HK": {
         "total": 227,
-        "resolved": 83,
-        "needsReview": 7
+        "resolved": 85,
+        "needsReview": 8
       },
       "CN": {
         "total": 950,
-        "resolved": 140,
+        "resolved": 141,
         "needsReview": 13
       }
     }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T09:57:28.184Z",
+  "updatedAt": "2026-12-28T10:43:38.874Z",
   "entries": {
     "3927-0a3b31": {
       "upstreamHash": "dcd929ca48d7",
@@ -14,7 +14,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "85td-cf663d": {
       "upstreamHash": "598d6742370f",
@@ -99,6 +99,20 @@
       "confidence": 95,
       "evidence": "lic=2212824100; fehd_stem_exact=1.00; addr_exact_road_num",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "ah-chun-shandong-dumpling-86d9f4": {
+      "upstreamHash": "953a06521588",
+      "region": "HK",
+      "nameEn": "Ah Chun Shandong Dumpling (Prince Edward)",
+      "zhNameOfficial": "阿純山東餃子",
+      "zhNameTw": "阿純山東餃子",
+      "zhNameCn": "阿纯山东饺子",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 100,
+      "evidence": "osm_en_tag=1.00; phonetic=0.64; dist=10m",
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "amajia-7fe938": {
       "upstreamHash": "78fbf87590b7",
@@ -210,7 +224,7 @@
       "source": "hk_fehd",
       "confidence": 57,
       "evidence": "addr_exact_road_num; phonetic=0.85",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "baa-wanli-goat-63003a": {
       "upstreamHash": "fb722a176644",
@@ -462,7 +476,7 @@
       "source": "osm_overpass",
       "confidence": 70,
       "evidence": "phonetic=0.82; geo_phonetic_lock; dist=52m",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "chao-shang-chao-1244756-2c4ddf": {
       "upstreamHash": "b81b2c300a56",
@@ -616,7 +630,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "cho-a38211": {
       "upstreamHash": "13b78df0912e",
@@ -630,7 +644,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "chowa-56ab74": {
       "upstreamHash": "dd42b0cc324e",
@@ -644,7 +658,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "chuan-fu-1217253-f9c1e6": {
       "upstreamHash": "ec93e0b879a9",
@@ -686,7 +700,7 @@
       "source": "hk_fehd",
       "confidence": 57,
       "evidence": "addr_exact_road_num; phonetic=0.74",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "chun-yu-garden-8598a7": {
       "upstreamHash": "0ed47afa3af6",
@@ -840,7 +854,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "de-dian-75916e": {
       "upstreamHash": "2d98dc5c3e65",
@@ -924,7 +938,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "dragons-den-81198c": {
       "upstreamHash": "58f94817e988",
@@ -996,6 +1010,20 @@
       "evidence": "enwiki; wiki_en_sim=1.00",
       "updatedAt": "2026-12-28T09:53:11.529Z"
     },
+    "fang-lao-da-87c5c7": {
+      "upstreamHash": "34878620bf9f",
+      "region": "CN",
+      "nameEn": "Fang Lao Da (Shangcheng)",
+      "zhNameOfficial": "鼓楼煎包·大锅羊肉汤",
+      "zhNameTw": "鼓樓煎包·大鍋羊肉湯",
+      "zhNameCn": "鼓楼煎包·大锅羊肉汤",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 80,
+      "evidence": "phonetic=0.80; geo_phonetic_lock; dist=36m",
+      "updatedAt": "2026-12-28T10:43:38.874Z"
+    },
     "fang-xiang-jing-6f163e": {
       "upstreamHash": "9942c7aa5608",
       "region": "CN",
@@ -1022,7 +1050,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "feng-no-seafood-64feed": {
       "upstreamHash": "18f877786435",
@@ -1050,7 +1078,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "fisholic-north-point-b1aaac": {
       "upstreamHash": "1afea64c8c70",
@@ -1078,7 +1106,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "fleur-de-sel-1188695-999fb6": {
       "upstreamHash": "746c57c2e89a",
@@ -1484,7 +1512,7 @@
       "source": "tw_tourism_7779",
       "confidence": 73,
       "evidence": "phone_match; phonetic=0.57; dist=259m",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "heartwarming-prince-edward-908c18": {
       "upstreamHash": "e84fa64c2214",
@@ -1498,7 +1526,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "hibiki-seafood-d515af": {
       "upstreamHash": "324bc500d3e3",
@@ -1512,7 +1540,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "hing-kee-2e1259": {
       "upstreamHash": "525b96b1a8ba",
@@ -1876,7 +1904,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "i-m-teppanyaki-wine-7b4f98": {
       "upstreamHash": "98a372768934",
@@ -1974,7 +2002,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "ippoh-0fd142": {
       "upstreamHash": "e159803f4f04",
@@ -2044,7 +2072,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "jee-aa39ed": {
       "upstreamHash": "3cb78a3321d5",
@@ -2198,7 +2226,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "joes-gangshan-5a43f7": {
       "upstreamHash": "44e50d5a069a",
@@ -2283,6 +2311,20 @@
       "confidence": 100,
       "evidence": "phone_match; phone_colocated; phonetic=0.50; dist=67m",
       "updatedAt": "2026-12-28T09:57:28.184Z"
+    },
+    "kai-kai-881b57": {
+      "upstreamHash": "7f82a7c037ab",
+      "region": "HK",
+      "nameEn": "Kai Kai (Jordan)",
+      "zhNameOfficial": "佳佳甜品",
+      "zhNameTw": "佳佳甜品",
+      "zhNameCn": "佳佳甜品",
+      "isEnglishOfficial": false,
+      "status": "auto_high_conf",
+      "source": "osm_overpass",
+      "confidence": 92,
+      "evidence": "phone_match; phone_colocated; dist=26m",
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "kam-s-roast-goose-c5c1a8": {
       "upstreamHash": "2db8d4393041",
@@ -2618,7 +2660,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "le-yeh-d0502d": {
       "upstreamHash": "d24ef212279f",
@@ -2926,7 +2968,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "mak-kee-689f04": {
       "upstreamHash": "c367f7dbba80",
@@ -3010,7 +3052,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "meet-the-bund-8f918f": {
       "upstreamHash": "bcfdd5946842",
@@ -3052,7 +3094,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "mercato-506693-d18e13": {
       "upstreamHash": "0c040db4ab30",
@@ -3066,7 +3108,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "mi-xun-teahouse-4811b3": {
       "upstreamHash": "cc6428c96dbe",
@@ -3248,7 +3290,7 @@
       "source": "osm_overpass",
       "confidence": 67,
       "evidence": "domain_match; dist=8m",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "moose-changning-992f2b": {
       "upstreamHash": "1a31fe18db52",
@@ -3346,7 +3388,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "nagamoto-f6b55a": {
       "upstreamHash": "9703d6d1dbb7",
@@ -3514,7 +3556,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "pang-s-kitchen-267285": {
       "upstreamHash": "fed0a8fec1b4",
@@ -3556,7 +3598,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "pedder-chinese-08824a": {
       "upstreamHash": "a7eb1fa8ad59",
@@ -3654,7 +3696,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "principe-98e91d": {
       "upstreamHash": "ac94230564a8",
@@ -3738,7 +3780,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "rong-rong-yuan-fd8236": {
       "upstreamHash": "142197ea3f97",
@@ -3822,7 +3864,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "saffron-0b740c": {
       "upstreamHash": "1315d72dcbde",
@@ -3864,7 +3906,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "saya-3bd11e": {
       "upstreamHash": "2753e12bc920",
@@ -3976,7 +4018,7 @@
       "source": "official_website",
       "confidence": 73,
       "evidence": "domain_match; phonetic=0.35; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "she-wong-hei-78cc02": {
       "upstreamHash": "a4ef21f2f423",
@@ -4088,7 +4130,7 @@
       "source": "official_website",
       "confidence": 73,
       "evidence": "domain_match; phonetic=0.41; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "shin-yeh-taiwanese-delight-nangang-6d2236": {
       "upstreamHash": "c50fc92647ef",
@@ -4102,7 +4144,7 @@
       "source": "osm_overpass",
       "confidence": 67,
       "evidence": "domain_match; dist=44m",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "shin-yeh-taiwanese-signature-1cb1a7": {
       "upstreamHash": "a45d9f5c9c1a",
@@ -4116,7 +4158,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "shing-peng-lai-a32129": {
       "upstreamHash": "8a66f44ccabb",
@@ -4172,7 +4214,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "shou-wu-eat-b9ebb4": {
       "upstreamHash": "b310bced68ba",
@@ -4242,7 +4284,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "silver-pot-529aae": {
       "upstreamHash": "8c2ebf6eed7f",
@@ -4410,7 +4452,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "sur-8a96f9": {
       "upstreamHash": "bf31792aa769",
@@ -5040,7 +5082,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "wan-wan-1244990-1d331c": {
       "upstreamHash": "e84653fa272f",
@@ -5082,7 +5124,7 @@
       "source": "tw_tourism_7779",
       "confidence": 63,
       "evidence": "phone_match; phonetic=0.47",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "wen-tao-b8b7a4": {
       "upstreamHash": "51761c3e04c8",
@@ -5138,7 +5180,7 @@
       "source": "hk_fehd",
       "confidence": 63,
       "evidence": "addr_exact_road_num; pinyin_exact=0.98",
-      "updatedAt": "2026-12-28T09:57:28.184Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "wisca-haizhu-694cb2": {
       "upstreamHash": "47aa95cfb703",
@@ -5754,7 +5796,7 @@
       "source": "official_website",
       "confidence": 65,
       "evidence": "domain_match; own_site_meta",
-      "updatedAt": "2026-12-28T09:53:11.529Z"
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "yu-yue-heen-1a8b0d": {
       "upstreamHash": "29097ae02ffb",
@@ -5797,6 +5839,20 @@
       "confidence": 86,
       "evidence": "inherited_from_brand=Yu Zhi Lan",
       "updatedAt": "2026-12-28T09:53:11.529Z"
+    },
+    "yuan-1215508-a55f29": {
+      "upstreamHash": "486cec6d8fb1",
+      "region": "HK",
+      "nameEn": "Yuan",
+      "zhNameOfficial": "翠園",
+      "zhNameTw": "翠園",
+      "zhNameCn": "翠园",
+      "isEnglishOfficial": false,
+      "status": "needs_review",
+      "source": "osm_overpass",
+      "confidence": 70,
+      "evidence": "phonetic=0.85; geo_phonetic_lock; dist=72m",
+      "updatedAt": "2026-12-28T10:43:38.874Z"
     },
     "yuan-fang-guabao-dcdfb4": {
       "upstreamHash": "0d360a1f07ad",
