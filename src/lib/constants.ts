@@ -171,3 +171,16 @@ export const GITHUB_ACTIONS_SYNC_URL =
   'https://github.com/vicabon/Michelin-Guide/actions/workflows/sync-and-deploy.yml';
 export const UPSTREAM_REPO_URL = 'https://github.com/ngshiheng/michelin-my-maps';
 export const AUDIT_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+export const ZH_SOURCE_LABELS: Record<string, string> = {
+  wikipedia: '維基百科星級列表',
+  wikidata: 'Wikidata 開放資料庫',
+  hk_fehd: '香港食環署牌照資料',
+  tw_tourism_7779: '交通部觀光署開放資料',
+  osm_overpass: 'OpenStreetMap 開放圖資',
+  official_website: '餐廳官方網站',
+  brand_propagation: '同品牌分店繼承',
+  bipartite_list_match: '官方公開名單配對（拼音）',
+  bipartite_llm_closed_set: '官方公開名單配對（AI 閉集）',
+  manual: '手動確認鎖定',
+};

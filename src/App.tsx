@@ -194,6 +194,17 @@ export function App() {
     setOverrides((prev) => ({ ...prev, [next.restaurantId]: next }));
   }, []);
 
+  const handleSaveOverridesBatch = useCallback(async (items: UserRestaurantOverride[]) => {
+    for (const item of items) {
+      await saveOverride(item);
+    }
+    setOverrides((prev) => {
+      const next = { ...prev };
+      for (const item of items) next[item.restaurantId] = item;
+      return next;
+    });
+  }, []);
+
   const handleToggleBookmark = useCallback(
     async (restaurant: RestaurantRecord) => {
       const existing = overrides[restaurant.id];
@@ -409,9 +420,11 @@ export function App() {
         open={settingsOpen}
         settings={settings}
         meta={meta}
+        overrides={overrides}
         onClose={() => setSettingsOpen(false)}
         onUpdateSettings={setSettings}
         onOverridesChanged={refreshOverrides}
+        onSaveOverridesBatch={handleSaveOverridesBatch}
       />
     </>
   );

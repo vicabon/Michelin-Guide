@@ -7,7 +7,7 @@ const LOCALE_PREFIX_BY_COUNTRY: Record<string, string> = {
   'Macau SAR': 'mo/zh_HK',
   Singapore: 'sg/zh_CN',
   Japan: 'jp/ja',
-  'Chinese Mainland': 'cn/zh_CN',
+  'Chinese Mainland': 'sg/zh_CN',
   Thailand: 'th/th',
   Vietnam: 'vn/vi',
   France: 'fr/fr',

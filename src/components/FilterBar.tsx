@@ -52,7 +52,7 @@ export function FilterBar({
               id="search-restaurants"
               type="search"
               className="search-box__input"
-              placeholder="搜尋店名（英／當地語補充）、地址、料理種類、評審短評或我的筆記…"
+              placeholder="搜尋中文或英文店名（如 頤宮、大班樓、新榮記）、料理、地址…"
               value={filter.search}
               onChange={(e) => onChangeFilter({ search: e.target.value })}
             />

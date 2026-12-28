@@ -17,7 +17,7 @@ export function formatRestaurantsCsv(
   const headers = [
     '評級',
     '綠星',
-    '當地語言店名(手動補充)',
+    '當地語言店名',
     '英文店名',
     '當地語言料理',
     '英文料理',
@@ -36,10 +36,11 @@ export function formatRestaurantsCsv(
   const lines = [headers.map(csvEscape).join(',')];
   for (const r of restaurants) {
     const ov = overrides[r.id];
+    const localName = ov?.customLocalName?.trim() || r.nameZh || '';
     const row = [
       AWARD_META[r.award].label,
       r.greenStar ? '是' : '否',
-      ov?.customLocalName ?? '',
+      localName,
       r.nameEn,
       r.cuisinesLocal.join(' / '),
       r.cuisinesEn.join(' / '),
@@ -49,7 +50,7 @@ export function formatRestaurantsCsv(
       r.addressEn,
       r.phone,
       r.websiteUrl,
-      buildFallbackGoogleMapsUrl(ov?.customLocalName || r.nameEn, r.addressEn, r.lat, r.lng),
+      buildFallbackGoogleMapsUrl(localName || r.nameEn, r.addressEn, r.lat, r.lng),
       r.michelinUrlLocal,
       r.michelinUrlEn,
       ov?.note ?? '',
@@ -75,11 +76,11 @@ export function formatRestaurantsMarkdown(
   ];
   const body = restaurants.map((r) => {
     const ov = overrides[r.id];
-    const displayName = ov?.customLocalName
-      ? `${ov.customLocalName} / ${r.nameEn}`
-      : r.nameEn;
+    const localName = ov?.customLocalName?.trim() || r.nameZh || '';
+    const displayName =
+      localName && localName !== r.nameEn ? `${localName} / ${r.nameEn}` : r.nameEn;
     const mapsUrl = buildFallbackGoogleMapsUrl(
-      ov?.customLocalName || r.nameEn,
+      localName || r.nameEn,
       r.addressEn,
       r.lat,
       r.lng

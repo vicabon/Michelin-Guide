@@ -32,6 +32,7 @@ import {
   FACILITY_BADGE_META,
   PRIORITY_CITY_CONFIG,
   VERDICT_META,
+  ZH_SOURCE_LABELS,
 } from '../lib/constants';
 import {
   buildFallbackGoogleMapsUrl,
@@ -137,6 +138,7 @@ export function RestaurantDetailDrawer({
   const displayLocalName =
     override?.customLocalName?.trim() ||
     livePlace?.displayName ||
+    restaurant.nameZh ||
     (audit && !audit.isSamplePreview ? audit.bilingualIdentity.localName : '') ||
     '';
 
@@ -275,6 +277,15 @@ export function RestaurantDetailDrawer({
             {displayLocalName && displayLocalName !== restaurant.nameEn && (
               <p className="drawer-subtitle">{restaurant.nameEn}</p>
             )}
+            {!override?.customLocalName?.trim() &&
+              !livePlace?.displayName &&
+              restaurant.nameZh &&
+              restaurant.nameZhSource && (
+                <p className="drawer-zh-source">
+                  中文店名來源：{ZH_SOURCE_LABELS[restaurant.nameZhSource] ?? restaurant.nameZhSource}
+                  {typeof restaurant.nameZhConfidence === 'number' ? ` · 信心 ${restaurant.nameZhConfidence}%` : ''}
+                </p>
+              )}
           </div>
 
           <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>

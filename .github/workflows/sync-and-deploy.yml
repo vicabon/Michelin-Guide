@@ -4,12 +4,22 @@ on:
   push:
     branches: [main]
   schedule:
-    # Weekly sync every Monday at 03:00 UTC from ngshiheng/michelin-my-maps
+    # Weekly sync every Monday at 03:00 UTC from ngshiheng/michelin-my-maps + incremental open-data zh-name sync
     - cron: '0 3 * * 1'
   workflow_dispatch:
+    inputs:
+      zh_sync_mode:
+        description: 'Official Chinese name registry sync mode (0-token open data)'
+        required: false
+        default: 'incremental_open_only'
+        type: choice
+        options:
+          - incremental_open_only
+          - retry_unresolved
+          - skip_zh_sync
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -37,6 +47,27 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run sync:data
+
+      - name: Incremental open-data Chinese name sync (TW / HK / CN)
+        if: >-
+          github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && inputs.zh_sync_mode != 'skip_zh_sync')
+        env:
+          ZH_SYNC_MODE: ${{ inputs.zh_sync_mode || 'incremental_open_only' }}
+        run: |
+          npm run sync:zh-names -- --mode="${ZH_SYNC_MODE}" --max-overpass-batches=70
+          if ! git diff --quiet data/zh-name-registry.json data/zh-name-review-queue.csv 2>/dev/null || \
+             [ -n "$(git status --porcelain data/zh-name-registry.json data/zh-name-review-queue.csv)" ]; then
+            echo "Registry updated — rebuilding data shards & committing back to main [skip ci]..."
+            npm run sync:data
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/zh-name-registry.json data/zh-name-review-queue.csv public/data/meta.json public/data/cities/
+            git commit -m "chore(data): incremental zh-name registry sync [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No changes in zh-name registry."
+          fi
 
       - name: Run unit tests
         run: npm test

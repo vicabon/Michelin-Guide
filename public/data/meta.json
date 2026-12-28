@@ -4,7 +4,7 @@
   "upstreamLicense": "MIT",
   "upstreamCommitSha": "ca4e182",
   "upstreamCommitDate": "2026-12-02T14:03:11Z",
-  "syncedAt": "2026-12-27T04:52:20.578Z",
+  "syncedAt": "2026-12-28T09:55:32.468Z",
   "totalGlobal": 20055,
   "totalCountries": 54,
   "priorityCities": [
@@ -6800,5 +6800,28 @@
         "Vaduz, Liechtenstein"
       ]
     }
-  ]
+  ],
+  "zhNameStats": {
+    "registryUpdatedAt": "2026-12-28T09:53:11.529Z",
+    "totalTarget": 1611,
+    "resolvedTotal": 293,
+    "unresolvedTotal": 1318,
+    "byRegion": {
+      "TW": {
+        "total": 434,
+        "resolved": 86,
+        "needsReview": 30
+      },
+      "HK": {
+        "total": 227,
+        "resolved": 68,
+        "needsReview": 7
+      },
+      "CN": {
+        "total": 950,
+        "resolved": 139,
+        "needsReview": 12
+      }
+    }
+  }
 }

@@ -76,7 +76,8 @@ function LeafletMichelinMap({
     for (const r of restaurants.slice(0, 600)) {
       const style = PIN_COLOR[r.award];
       const ov = overrides[r.id];
-      const title = ov?.customLocalName ? `${ov.customLocalName} / ${r.nameEn}` : r.nameEn;
+      const localName = ov?.customLocalName?.trim() || r.nameZh || '';
+      const title = localName && localName !== r.nameEn ? `${localName} / ${r.nameEn}` : r.nameEn;
 
       const marker = L.circleMarker([r.lat, r.lng], {
         radius: r.award === '3-stars' ? 10 : r.award === '2-stars' ? 9 : r.greenStar ? 8.5 : 7,
@@ -115,7 +116,7 @@ function LeafletMichelinMap({
 
       const gmapsLink = document.createElement('a');
       gmapsLink.href = buildFallbackGoogleMapsUrl(
-        ov?.customLocalName || r.nameEn,
+        localName || r.nameEn,
         r.addressEn,
         r.lat,
         r.lng
@@ -193,11 +194,12 @@ function GoogleInteractiveMap({
           {restaurants.slice(0, 300).map((r) => {
             const p = PIN_COLOR[r.award];
             const ov = overrides[r.id];
+            const localName = ov?.customLocalName?.trim() || r.nameZh || '';
             return (
               <AdvancedMarker
                 key={r.id}
                 position={{ lat: r.lat, lng: r.lng }}
-                title={ov?.customLocalName ? `${ov.customLocalName} / ${r.nameEn}` : r.nameEn}
+                title={localName && localName !== r.nameEn ? `${localName} / ${r.nameEn}` : r.nameEn}
                 onClick={() => setSelected(r)}
               >
                 <Pin
@@ -210,15 +212,17 @@ function GoogleInteractiveMap({
             );
           })}
 
-          {selected && (
+          {selected && (() => {
+            const selLocal = overrides[selected.id]?.customLocalName?.trim() || selected.nameZh || '';
+            return (
             <InfoWindow
               position={{ lat: selected.lat, lng: selected.lng }}
               onCloseClick={() => setSelected(null)}
             >
               <div style={{ minWidth: 190, color: '#1B1917' }}>
                 <strong style={{ display: 'block', fontSize: 14 }}>
-                  {overrides[selected.id]?.customLocalName
-                    ? `${overrides[selected.id].customLocalName} / ${selected.nameEn}`
+                  {selLocal && selLocal !== selected.nameEn
+                    ? `${selLocal} / ${selected.nameEn}`
                     : selected.nameEn}
                 </strong>
                 <div style={{ fontSize: 12, color: '#57524C', margin: '4px 0 8px' }}>
@@ -236,7 +240,7 @@ function GoogleInteractiveMap({
                   </button>
                   <a
                     href={buildFallbackGoogleMapsUrl(
-                      selected.nameEn,
+                      selLocal || selected.nameEn,
                       selected.addressEn,
                       selected.lat,
                       selected.lng
@@ -250,7 +254,8 @@ function GoogleInteractiveMap({
                 </div>
               </div>
             </InfoWindow>
-          )}
+            );
+          })()}
         </GoogleMapView>
       </div>
     </APIProvider>

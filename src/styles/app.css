@@ -1320,3 +1320,64 @@ dialog::backdrop {
     padding-right: 14px;
   }
 }
+
+/* ============ Scheme 2: Official Chinese Name Matcher ============ */
+.zh-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.zh-matcher-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.zh-textarea {
+  font-family: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 96px;
+}
+
+.zh-match-table-wrap {
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.zh-match-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.zh-match-table th,
+.zh-match-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.zh-match-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.drawer-zh-source {
+  margin: 4px 0 0;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  .zh-stats-grid,
+  .zh-matcher-controls {
+    grid-template-columns: 1fr;
+  }
+}

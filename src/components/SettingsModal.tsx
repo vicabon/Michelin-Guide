@@ -5,12 +5,13 @@ import {
   Download,
   ExternalLink,
   KeyRound,
+  Languages,
   ShieldCheck,
   Trash2,
   Upload,
   X,
 } from 'lucide-react';
-import type { ApiSettings, DatasetMeta } from '../types/michelin';
+import type { ApiSettings, DatasetMeta, UserRestaurantOverride } from '../types/michelin';
 import {
   clearApiSettings,
   clearAuditCache,
@@ -20,25 +21,30 @@ import {
 } from '../lib/storage';
 import { triggerFileDownload } from '../lib/export';
 import { GITHUB_ACTIONS_SYNC_URL, UPSTREAM_REPO_URL } from '../lib/constants';
+import { ZhNameMatcherPanel } from './ZhNameMatcherPanel';
 
 interface SettingsModalProps {
   open: boolean;
   settings: ApiSettings;
   meta: DatasetMeta | null;
+  overrides: Record<string, UserRestaurantOverride>;
   onClose: () => void;
   onUpdateSettings: (next: ApiSettings) => void;
   onOverridesChanged: () => Promise<void>;
+  onSaveOverridesBatch: (items: UserRestaurantOverride[]) => Promise<void>;
 }
 
-type TabKey = 'keys' | 'guide' | 'data';
+type TabKey = 'keys' | 'zhnames' | 'guide' | 'data';
 
 export function SettingsModal({
   open,
   settings,
   meta,
+  overrides,
   onClose,
   onUpdateSettings,
   onOverridesChanged,
+  onSaveOverridesBatch,
 }: SettingsModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -97,6 +103,34 @@ export function SettingsModal({
       'application/json'
     );
     setFeedback('已匯出個人收藏、筆記與當地語補充資料。');
+  };
+
+  const handleExportPersonalPatch = () => {
+    const now = new Date().toISOString();
+    const entries: Record<string, Record<string, unknown>> = {};
+    for (const ov of Object.values(overrides)) {
+      const zh = ov.customLocalName?.trim();
+      if (!zh) continue;
+      entries[ov.restaurantId] = {
+        zhNameOfficial: zh,
+        status: 'locked_manual',
+        source: 'manual',
+        confidence: 100,
+        evidence: 'exported_from_personal_override',
+        updatedAt: now,
+      };
+    }
+    const count = Object.keys(entries).length;
+    if (count === 0) {
+      setFeedback('目前沒有可匯出的個人手動補充中文店名。');
+      return;
+    }
+    triggerFileDownload(
+      `zh-name-personal-patch-${now.slice(0, 10)}.json`,
+      JSON.stringify({ version: 1, updatedAt: now, entries }, null, 2),
+      'application/json'
+    );
+    setFeedback(`已匯出 ${count} 筆個人中文店名為 Registry Patch，可用 npm run merge:zh-patch 併入 repo 永久鎖定。`);
   };
 
   const handleImportUserJson = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -158,6 +192,16 @@ export function SettingsModal({
         >
           <KeyRound size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
           API 金鑰（BYOK）
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'zhnames'}
+          className={`settings-tab ${tab === 'zhnames' ? 'settings-tab--active' : ''}`}
+          onClick={() => setTab('zhnames')}
+        >
+          <Languages size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+          中文店名對照
         </button>
         <button
           type="button"
@@ -248,6 +292,15 @@ export function SettingsModal({
           </form>
         )}
 
+        {tab === 'zhnames' && (
+          <ZhNameMatcherPanel
+            meta={meta}
+            settings={settings}
+            overrides={overrides}
+            onSaveOverridesBatch={onSaveOverridesBatch}
+          />
+        )}
+
         {tab === 'guide' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div className="alert-banner alert-banner--warn" style={{ marginBottom: 0 }}>
@@ -320,6 +373,10 @@ export function SettingsModal({
                 <button type="button" className="btn btn--sm" onClick={handleExportUserJson}>
                   <Download size={13} />
                   匯出我的 JSON 備份
+                </button>
+                <button type="button" className="btn btn--sm" onClick={handleExportPersonalPatch}>
+                  <Download size={13} />
+                  匯出個人中文店名為 Registry Patch
                 </button>
                 <button
                   type="button"

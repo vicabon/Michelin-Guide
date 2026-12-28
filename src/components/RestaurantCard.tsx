@@ -30,7 +30,7 @@ export function RestaurantCard({
 }: RestaurantCardProps) {
   const award = AWARD_META[restaurant.award];
   const bookmarked = Boolean(override?.bookmarked);
-  const localName = override?.customLocalName?.trim() || '';
+  const localName = override?.customLocalName?.trim() || restaurant.nameZh || '';
   const localAddress = override?.customLocalAddress?.trim() || '';
   const googleMapsUrl = buildFallbackGoogleMapsUrl(
     localName || restaurant.nameEn,

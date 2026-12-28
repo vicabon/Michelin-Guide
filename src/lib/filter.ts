@@ -47,6 +47,9 @@ export function filterAndSortRestaurants(
     if (q) {
       const haystack = [
         r.nameEn,
+        r.nameZh ?? '',
+        r.nameZhTw ?? '',
+        r.nameZhCn ?? '',
         r.addressEn,
         r.location,
         r.country,

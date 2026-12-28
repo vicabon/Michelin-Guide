@@ -4,12 +4,14 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { translateCuisine, hasCuisineTranslation } from './cuisine-dictionary.mjs';
 import { normalizeFacilityKey } from './facilities-dictionary.mjs';
+import { gcj02ToWgs84, regionFromCountry } from './zh-name-utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'public', 'data');
 const CITIES_DIR = path.join(DATA_DIR, 'cities');
 const GLOBAL_DIR = path.join(DATA_DIR, 'global');
+const REGISTRY_PATH = path.join(ROOT, 'data', 'zh-name-registry.json');
 
 const UPSTREAM_REPO = 'ngshiheng/michelin-my-maps';
 const CSV_URL = `https://raw.githubusercontent.com/${UPSTREAM_REPO}/main/data/michelin_my_maps.csv`;
@@ -109,7 +111,7 @@ const COUNTRY_LOCALE_MAP = {
   'Macau SAR': { prefix: 'mo/zh_HK', lang: 'zhHK', zh: '澳門' },
   'Singapore': { prefix: 'sg/zh_CN', lang: 'zhCN', zh: '新加坡' },
   'Japan': { prefix: 'jp/ja', lang: 'zhTW', zh: '日本' },
-  'Chinese Mainland': { prefix: 'cn/zh_CN', lang: 'zhCN', zh: '中國大陸' },
+  'Chinese Mainland': { prefix: 'sg/zh_CN', lang: 'zhCN', zh: '中國大陸' },
   'Thailand': { prefix: 'th/th', lang: 'zhTW', zh: '泰國' },
   'Vietnam': { prefix: 'vn/vi', lang: 'zhTW', zh: '越南' },
   'France': { prefix: 'fr/fr', lang: 'zhTW', zh: '法國' },
@@ -390,17 +392,42 @@ async function main() {
     }
   }
 
+  let zhRegistry = { version: 1, updatedAt: '', entries: {} };
+  try {
+    const rawReg = await fs.readFile(REGISTRY_PATH, 'utf8');
+    const parsedReg = JSON.parse(rawReg);
+    if (parsedReg && typeof parsedReg.entries === 'object') zhRegistry = parsedReg;
+  } catch {
+    // Registry optional on initial bootstrap
+  }
+  const zhNameStats = {
+    registryUpdatedAt: zhRegistry.updatedAt || '',
+    totalTarget: 0,
+    resolvedTotal: 0,
+    unresolvedTotal: 0,
+    byRegion: {
+      TW: { total: 0, resolved: 0, needsReview: 0 },
+      HK: { total: 0, resolved: 0, needsReview: 0 },
+      CN: { total: 0, resolved: 0, needsReview: 0 },
+    },
+  };
+
   const cityBuckets = new Map(PRIORITY_CITIES.map((c) => [c.id, []]));
   const globalBuckets = new Map();
   const missingPriorityCuisines = new Set();
   const seenIds = new Set();
 
   for (const row of rows) {
-    const lat = Number.parseFloat(row.Latitude);
-    const lng = Number.parseFloat(row.Longitude);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    const rawLat = Number.parseFloat(row.Latitude);
+    const rawLng = Number.parseFloat(row.Longitude);
+    if (!Number.isFinite(rawLat) || !Number.isFinite(rawLng)) continue;
 
     const country = parseCountry(row.Location);
+    // Upstream Mainland China coordinates are GCJ-02 (~500m offset); convert to WGS-84 for OSM/Wikidata/Leaflet accuracy
+    const coords = country === 'Chinese Mainland' ? gcj02ToWgs84(rawLat, rawLng) : { lat: rawLat, lng: rawLng };
+    const lat = coords.lat;
+    const lng = coords.lng;
+
     const cityCfg = locationToCity.get(row.Location) || null;
     const countryMeta = COUNTRY_LOCALE_MAP[country];
     const localLang = cityCfg?.localLang || countryMeta?.lang || 'zhTW';
@@ -427,7 +454,7 @@ async function main() {
     const cashOnly =
       facilities.includes('cash_only') || facilities.includes('credit_cards_not_accepted');
 
-    let id = deriveStableId(row.Url, row.Name, lat, lng);
+    let id = deriveStableId(row.Url, row.Name, rawLat, rawLng);
     if (seenIds.has(id)) {
       id = `${id}-${crypto.createHash('sha1').update(`${row.Address}|${row.PhoneNumber}`).digest('hex').slice(0, 4)}`;
     }
@@ -439,6 +466,27 @@ async function main() {
           ? 'new-taipei'
           : 'taipei'
         : undefined;
+
+    const zhRegion = regionFromCountry(country);
+    const zhEntry = zhRegistry.entries?.[id];
+    const zhResolved =
+      zhEntry &&
+      ['locked_manual', 'verified_official', 'auto_high_conf'].includes(zhEntry.status) &&
+      zhEntry.zhNameOfficial;
+
+    if (zhRegion) {
+      zhNameStats.totalTarget += 1;
+      zhNameStats.byRegion[zhRegion].total += 1;
+      if (zhResolved) {
+        zhNameStats.resolvedTotal += 1;
+        zhNameStats.byRegion[zhRegion].resolved += 1;
+      } else {
+        zhNameStats.unresolvedTotal += 1;
+        if (zhEntry?.status === 'needs_review') {
+          zhNameStats.byRegion[zhRegion].needsReview += 1;
+        }
+      }
+    }
 
     const record = {
       id,
@@ -465,6 +513,17 @@ async function main() {
       cashOnly,
       descriptionEn: row.Description,
       inspectorDishesHintEn: extractDishHints(row.Description),
+      ...(zhResolved
+        ? {
+            nameZh: zhEntry.zhNameOfficial,
+            ...(zhEntry.zhNameTw ? { nameZhTw: zhEntry.zhNameTw } : {}),
+            ...(zhEntry.zhNameCn ? { nameZhCn: zhEntry.zhNameCn } : {}),
+            ...(zhEntry.isEnglishOfficial ? { isEnglishOfficial: true } : {}),
+            nameZhStatus: zhEntry.status,
+            nameZhSource: zhEntry.source,
+            nameZhConfidence: zhEntry.confidence,
+          }
+        : {}),
     };
 
     if (cityCfg) {
@@ -575,6 +634,7 @@ async function main() {
     totalCountries: globalCountriesMeta.length,
     priorityCities: citiesMeta,
     globalCountries: globalCountriesMeta,
+    zhNameStats,
   };
 
   await fs.writeFile(path.join(DATA_DIR, 'meta.json'), JSON.stringify(meta, null, 2), 'utf8');
@@ -582,6 +642,9 @@ async function main() {
   console.log('\n=== Michelin Sync Audit Complete ===');
   console.log(`Upstream: ${UPSTREAM_REPO} @ ${upstreamCommitSha || 'unknown'} (${upstreamCommitDate || 'unknown date'})`);
   console.log(`Global total: ${seenIds.size} restaurants across ${globalCountriesMeta.length} countries/territories`);
+  console.log(
+    `Official Chinese names (TW/HK/CN): ${zhNameStats.resolvedTotal}/${zhNameStats.totalTarget} (${((zhNameStats.resolvedTotal * 100) / Math.max(1, zhNameStats.totalTarget)).toFixed(1)}%)`
+  );
   for (const c of citiesMeta) {
     const extra = c.subCounts ? ` [台北 ${c.subCounts.taipei} / 新北 ${c.subCounts.newTaipei}]` : '';
     console.log(

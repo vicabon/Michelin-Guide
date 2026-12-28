@@ -13,9 +13,32 @@
 - **完整 6 種米其林評級模型**：三星、二星、一星、必比登推薦、入選餐廳，以及獨立可疊加的 **米其林綠星（Green Star）** 標章
 - **109 種優先城市料理雙語對照字典**（繁體中文、港式繁體、簡體中文、韓文、英文）
 - **19 種米其林設施門檻標籤**（醒目標註 `僅收現金`、`不收信用卡`、`可自帶酒水`、`須脫鞋入內` 等）
+- **台灣／香港／中國大陸官方中文店名主權對照表（`data/zh-name-registry.json`）與繁簡雙向搜尋**
+- **中國大陸 GCJ-02 → WGS-84 座標校正與 `sg/zh_CN` 官方簡中頁連結修正**
 - **官方當地語言版米其林官網連結轉換**（`/tw/zh_TW/`、`/kr/ko/`、`/hk/zh_HK/`、`/sg/zh_CN/` 等）
 - **免金鑰互動地圖（Leaflet）與個人收藏／筆記／當地語言補充（IndexedDB + JSON 匯出匯入）**
 - **CSV（UTF-8 BOM）與 Markdown 匯出**
+
+## 方案 2：台灣／香港／中國大陸「官方中文店名」持續對照架構
+
+遵守開放授權與各大平台服務條款（**絕不**將 Google Places、Gemini Grounding、Brave Search 或高德／百度資料批量寫入靜態 JSON），採用以下**零 Token 為主、閉集配對收尾**的增量架構：
+
+1. **6 層免費開放資料漏斗（`npm run sync:zh-names`，0 Token）**：
+   - **Layer 1a**：中文維基百科米其林星級餐廳列表（臺灣、香港澳門、上海、北京、廣州）
+   - **Layer 1b**：Wikidata SPARQL 開放資料（CC0）
+   - **Layer 2a**：香港食環署 `data.gov.hk` 持牌食肆 EN↔TC XML（透過 `LICNO` 牌照號碼一對一關聯）
+   - **Layer 2b**：台灣交通部觀光署 `#7779` 餐飲開放資料（電話＋座標比對）
+   - **Layer 3**：OpenStreetMap Overpass 鏡像圖資（ODbL；大陸先做 GCJ-02 → WGS-84 校正）
+   - **Layer 4**：餐廳自有官方網站 `JSON-LD Restaurant` / `og:site_name` / `<title>`
+   - **Layer 5**：同品牌分店繼承（如 `Xin Rong Ji → 新荣记 / 新榮記`）
+   - **Layer 6**：零幻覺計分閘門（排除 `有限公司`、`股份有限公司`、飯店本體名等雜訊）＋ `opencc-js` 預先產出繁／簡雙向搜尋欄位（`nameZhTw` / `nameZhCn`）
+2. **閉集公開榜單配對工具（CLI ＋ 網頁內「設定 → 中文店名對照」）**：
+   - 貼上年度放榜公開純文字中文名單，先以本地 **`pinyin-pro` 拼音＋匈牙利演算法（0 Token）**一對一配對。
+   - 若仍有極少數意譯名，可選擇性以 BYOK `gemini-helium`（`store: false`、**不使用 Grounding**）進行閉集集合內配對，並強制驗證輸出必為使用者名單的子集。
+3. **版本控管與人工鎖定（`data/zh-name-registry.json`）**：
+   - 每次同步只處理新增／異動的極少數餐廳（`upstreamHash` 差異比對）。
+   - 手動修正或合併進來的項目會標記 `locked_manual`，自動排程絕不覆蓋。
+   - 未解決／待審項目輸出至 `data/zh-name-review-queue.csv`。
 
 ## Stage 2：全官方 API 深度防雷分析（BYOK 自帶金鑰）
 
@@ -25,24 +48,29 @@
    - 依經緯度、名稱相似度與餐飲 `primaryType` 精準配對（防止誤抓飯店本體而非館內餐廳）
    - 指定該地區 `requestedLanguage`（`zh-TW` / `ko` / `zh-HK` / `zh-CN`）取得官方當地語言店名、地址、即時營業時間、`priceRange`、`paymentOptions`、`reviewSummary` 與最多 5 則樣本評論
 2. **Gemini API (`@google/genai` Interactions API，預設 `gemini-helium`)**
-   - 平行呼叫 `google_maps` Grounding 與 `google_search` + `url_context`（直接讀取餐廳官網與訂位頁，並注入該城市專屬關鍵字，如台北 `inline`、首爾／釜山 `캐치테이블 / 브레이크타임 / 콜키지`、香港 `加一 / 茶芥 / 切餅費`、新加坡 `++ / GST / PayNow`）
-   - 以嚴格 JSON Schema 產出 7 大防雷板塊（雙語檔案與推薦餐點、近 3 個月口味真實度、招牌與地雷對照、營業時間與彈性店休風險、訂位與取消規範、實際消費區間、隱藏門檻檢核表），查無公開資訊時誠實標註「查無公開資訊」
+   - 平行呼叫 `google_maps` Grounding 與 `google_search` + `url_context`（直接讀取餐廳官網與訂位頁，並注入該城市專屬關鍵字）
+   - 以嚴格 JSON Schema 產出 7 大防雷板塊，查無公開資訊時誠實標註「查無公開資訊」
 
 > 遵守 Google Maps Platform 條款：IndexedDB 僅保存個人資料與 `placeId`，不會永久快取 Google Places 的名稱、地址、營業時間或評論內容；無 Google Maps Key 時，Leaflet 僅繪製上游米其林資料集座標。
 
-## 本機開發指令
+## 本機開發與資料維護指令
 
 ```bash
 npm install
-npm run sync:data   # 從 ngshiheng/michelin-my-maps 抓取最新名單並產生城市與全球 JSON 分片
-npm test            # 執行單元測試
-npm run dev         # 啟動本機開發伺服器
-npm run build       # 建置 dist/
+npm run sync:data          # 從 ngshiheng/michelin-my-maps 同步名單、套用 zh-name-registry 與 GCJ-02 校正
+npm run sync:zh-names      # 執行 6 層 0-Token 開放資料中文店名增量對照
+npm run match:zh-list -- --region TW --city Taipei --award bib-gourmand --file list.txt --write
+                           # 閉集公開榜單配對（加 --use-llm 並設 GEMINI_API_KEY 可處理剩餘意譯名）
+npm run merge:zh-patch -- path/to/patch.json
+                           # 將網頁匯出的 Registry Patch 或個人備份併入 data/zh-name-registry.json
+npm test                   # 執行單元測試
+npm run dev                # 啟動本機開發伺服器
+npm run build              # 建置 dist/
 ```
 
-## 手動更新最新米其林名單
+## 自動與手動同步流程
 
-GitHub Actions 預設於 **每週一 03:00 UTC** 自動同步最新上游資料並重新部署；也可隨時至 GitHub Repo 的 **Actions → Sync Michelin Data & Deploy GitHub Pages → Run workflow** 手動立即觸發同步。
+GitHub Actions 預設於 **每週一 03:00 UTC** 自動同步最新上游資料、執行 `sync:zh-names` 增量補齊（有異動時自動 commit 回 `main` `[skip ci]`），並重新部署至 GitHub Pages。也可隨時至 **Actions → Sync Michelin Data & Deploy GitHub Pages → Run workflow** 手動選擇 `incremental_open_only`、`retry_unresolved` 或 `skip_zh_sync`。
 
 ## 5 分鐘安全 API Key 設定重點
 
@@ -54,4 +82,5 @@ GitHub Actions 預設於 **每週一 03:00 UTC** 自動同步最新上游資料�
 
 ## 致謝與授權
 
-基礎餐廳名單來自 [`ngshiheng/michelin-my-maps`](https://github.com/ngshiheng/michelin-my-maps)（MIT License）。
+- 基礎餐廳名單：[`ngshiheng/michelin-my-maps`](https://github.com/ngshiheng/michelin-my-maps)（MIT License）
+- 開放中文對照來源：維基百科（CC BY-SA 4.0）、Wikidata（CC0）、香港食環署 `data.gov.hk`、台灣交通部觀光署 `#7779`（政府資料開放授權條款）、OpenStreetMap（ODbL）

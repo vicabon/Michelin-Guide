@@ -40,6 +40,13 @@ export interface RestaurantRecord {
   cashOnly: boolean;
   descriptionEn: string;
   inspectorDishesHintEn: string;
+  nameZh?: string;
+  nameZhTw?: string;
+  nameZhCn?: string;
+  isEnglishOfficial?: boolean;
+  nameZhStatus?: ZhRegistryStatus;
+  nameZhSource?: string;
+  nameZhConfidence?: number;
 }
 
 export interface AwardCounts {
@@ -79,6 +86,43 @@ export interface GlobalCountryMeta {
   locations: string[];
 }
 
+export type ZhRegionCode = 'TW' | 'HK' | 'CN';
+
+export type ZhRegistryStatus =
+  | 'locked_manual'
+  | 'verified_official'
+  | 'auto_high_conf'
+  | 'needs_review';
+
+export interface ZhNameStats {
+  registryUpdatedAt: string;
+  totalTarget: number;
+  resolvedTotal: number;
+  unresolvedTotal: number;
+  byRegion: Record<ZhRegionCode, { total: number; resolved: number; needsReview: number }>;
+}
+
+export interface ZhRegistryEntry {
+  upstreamHash: string;
+  region: ZhRegionCode;
+  nameEn: string;
+  zhNameOfficial: string;
+  zhNameTw: string;
+  zhNameCn: string;
+  isEnglishOfficial?: boolean;
+  status: ZhRegistryStatus;
+  source: string;
+  confidence: number;
+  evidence: string;
+  updatedAt: string;
+}
+
+export interface ZhRegistryFile {
+  version: number;
+  updatedAt: string;
+  entries: Record<string, ZhRegistryEntry>;
+}
+
 export interface DatasetMeta {
   upstreamRepo: string;
   upstreamUrl: string;
@@ -90,6 +134,7 @@ export interface DatasetMeta {
   totalCountries: number;
   priorityCities: CityMeta[];
   globalCountries: GlobalCountryMeta[];
+  zhNameStats?: ZhNameStats;
 }
 
 export type EvidenceConfidence =
