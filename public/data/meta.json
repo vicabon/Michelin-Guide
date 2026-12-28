@@ -4,7 +4,7 @@
   "upstreamLicense": "MIT",
   "upstreamCommitSha": "ca4e182",
   "upstreamCommitDate": "2026-12-02T14:03:11Z",
-  "syncedAt": "2026-12-28T10:51:16.850Z",
+  "syncedAt": "2026-12-28T11:29:20.929Z",
   "totalGlobal": 20055,
   "totalCountries": 54,
   "priorityCities": [
@@ -13,7 +13,7 @@
       "nameZh": "台北市",
       "nameLocal": "台北 / 新北",
       "nameEn": "Taipei",
-      "countryLabel": "Taiwan Region",
+      "countryLabel": "Taiwan",
       "localLang": "zhTW",
       "placesLang": "zh-TW",
       "michelinPrefix": "tw/zh_TW",
@@ -42,7 +42,7 @@
       "nameZh": "高雄市",
       "nameLocal": "高雄",
       "nameEn": "Kaohsiung",
-      "countryLabel": "Taiwan Region",
+      "countryLabel": "Taiwan",
       "localLang": "zhTW",
       "placesLang": "zh-TW",
       "michelinPrefix": "tw/zh_TW",
@@ -5614,18 +5614,18 @@
       ]
     },
     {
-      "slug": "taiwan-region",
-      "name": "Taiwan Region",
+      "slug": "taiwan",
+      "name": "Taiwan",
       "nameZh": "臺灣",
       "count": 434,
       "locations": [
-        "Hsinchu City, Taiwan Region",
-        "Hsinchu County, Taiwan Region",
-        "Kaohsiung, Taiwan Region",
-        "New Taipei, Taiwan Region",
-        "Taichung, Taiwan Region",
-        "Tainan, Taiwan Region",
-        "Taipei, Taiwan Region"
+        "Hsinchu City, Taiwan",
+        "Hsinchu County, Taiwan",
+        "Kaohsiung, Taiwan",
+        "New Taipei, Taiwan",
+        "Taichung, Taiwan",
+        "Tainan, Taiwan",
+        "Taipei, Taiwan"
       ]
     },
     {
@@ -6802,20 +6802,20 @@
     }
   ],
   "zhNameStats": {
-    "registryUpdatedAt": "2026-12-28T10:43:38.874Z",
+    "registryUpdatedAt": "2026-12-28T11:27:44.220Z",
     "totalTarget": 1611,
-    "resolvedTotal": 380,
-    "unresolvedTotal": 1231,
+    "resolvedTotal": 409,
+    "unresolvedTotal": 1202,
     "byRegion": {
       "TW": {
         "total": 434,
-        "resolved": 154,
-        "needsReview": 27
+        "resolved": 183,
+        "needsReview": 24
       },
       "HK": {
         "total": 227,
         "resolved": 85,
-        "needsReview": 8
+        "needsReview": 7
       },
       "CN": {
         "total": 950,

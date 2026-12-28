@@ -146,7 +146,7 @@ export const PRIORITY_CITY_CONFIG: Record<PriorityCityId, CitySearchConfig> = {
 };
 
 export const COUNTRY_PLACES_LANG: Record<string, { placesLang: string; localLangName: string }> = {
-  'Taiwan Region': { placesLang: 'zh-TW', localLangName: '繁體中文' },
+  Taiwan: { placesLang: 'zh-TW', localLangName: '繁體中文' },
   'South Korea': { placesLang: 'ko', localLangName: '韓文' },
   'Hong Kong SAR': { placesLang: 'zh-HK', localLangName: '香港繁體中文' },
   'Macau SAR': { placesLang: 'zh-HK', localLangName: '繁體中文' },
@@ -177,6 +177,7 @@ export const ZH_SOURCE_LABELS: Record<string, string> = {
   wikidata: 'Wikidata 開放資料庫',
   hk_fehd: '香港食環署牌照資料',
   tw_tourism_7779: '交通部觀光署開放資料',
+  tw_tainan_open: '臺南觀光旅遊開放資料',
   osm_overpass: 'OpenStreetMap 開放圖資',
   official_website: '餐廳官方網站',
   brand_propagation: '同品牌分店繼承',

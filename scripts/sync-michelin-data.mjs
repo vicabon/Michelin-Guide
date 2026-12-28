@@ -23,11 +23,11 @@ const PRIORITY_CITIES = [
     nameZh: '台北市',
     nameLocal: '台北 / 新北',
     nameEn: 'Taipei',
-    countryLabel: 'Taiwan Region',
+    countryLabel: 'Taiwan',
     localLang: 'zhTW',
     placesLang: 'zh-TW',
     michelinPrefix: 'tw/zh_TW',
-    locations: ['Taipei, Taiwan Region', 'New Taipei, Taiwan Region'],
+    locations: ['Taipei, Taiwan', 'New Taipei, Taiwan'],
     center: { lat: 25.0478, lng: 121.5318 },
     zoom: 12,
     diningTip: '留意 10% 服務費、每人低消、90–120 分鐘限時、開瓶費，多數餐廳使用 inline 線上訂位；小吃名店常僅收現金。',
@@ -37,11 +37,11 @@ const PRIORITY_CITIES = [
     nameZh: '高雄市',
     nameLocal: '高雄',
     nameEn: 'Kaohsiung',
-    countryLabel: 'Taiwan Region',
+    countryLabel: 'Taiwan',
     localLang: 'zhTW',
     placesLang: 'zh-TW',
     michelinPrefix: 'tw/zh_TW',
-    locations: ['Kaohsiung, Taiwan Region'],
+    locations: ['Kaohsiung, Taiwan'],
     center: { lat: 22.6273, lng: 120.3014 },
     zoom: 12,
     diningTip: '高雄必比登與小吃佔比高，許多店家只收現金、無訂位需現場排隊，且常有「賣完提早打烊」或社群臨時公休。',
@@ -105,7 +105,7 @@ const PRIORITY_CITIES = [
 ];
 
 const COUNTRY_LOCALE_MAP = {
-  'Taiwan Region': { prefix: 'tw/zh_TW', lang: 'zhTW', zh: '臺灣' },
+  'Taiwan': { prefix: 'tw/zh_TW', lang: 'zhTW', zh: '臺灣' },
   'South Korea': { prefix: 'kr/ko', lang: 'ko', zh: '韓國' },
   'Hong Kong SAR': { prefix: 'hk/zh_HK', lang: 'zhHK', zh: '香港' },
   'Macau SAR': { prefix: 'mo/zh_HK', lang: 'zhHK', zh: '澳門' },
@@ -422,13 +422,15 @@ async function main() {
     const rawLng = Number.parseFloat(row.Longitude);
     if (!Number.isFinite(rawLat) || !Number.isFinite(rawLng)) continue;
 
-    const country = parseCountry(row.Location);
+    const normLocation = row.Location.replace(/,\s*Taiwan Region$/i, ', Taiwan').replace(/^Taiwan Region$/i, 'Taiwan');
+    const normAddress = row.Address.replace(/,\s*Taiwan Region\b/gi, ', Taiwan').replace(/\bTaiwan Region$/i, 'Taiwan');
+    const country = parseCountry(normLocation);
     // Upstream Mainland China coordinates are GCJ-02 (~500m offset); convert to WGS-84 for OSM/Wikidata/Leaflet accuracy
     const coords = country === 'Chinese Mainland' ? gcj02ToWgs84(rawLat, rawLng) : { lat: rawLat, lng: rawLng };
     const lat = coords.lat;
     const lng = coords.lng;
 
-    const cityCfg = locationToCity.get(row.Location) || null;
+    const cityCfg = locationToCity.get(normLocation) || null;
     const countryMeta = COUNTRY_LOCALE_MAP[country];
     const localLang = cityCfg?.localLang || countryMeta?.lang || 'zhTW';
 
@@ -456,13 +458,13 @@ async function main() {
 
     let id = deriveStableId(row.Url, row.Name, rawLat, rawLng);
     if (seenIds.has(id)) {
-      id = `${id}-${crypto.createHash('sha1').update(`${row.Address}|${row.PhoneNumber}`).digest('hex').slice(0, 4)}`;
+      id = `${id}-${crypto.createHash('sha1').update(`${normAddress}|${row.PhoneNumber}`).digest('hex').slice(0, 4)}`;
     }
     seenIds.add(id);
 
     const subRegion =
       cityCfg?.id === 'taipei'
-        ? row.Location.startsWith('New Taipei')
+        ? normLocation.startsWith('New Taipei')
           ? 'new-taipei'
           : 'taipei'
         : undefined;
@@ -491,8 +493,8 @@ async function main() {
     const record = {
       id,
       nameEn: row.Name,
-      addressEn: row.Address,
-      location: row.Location,
+      addressEn: normAddress,
+      location: normLocation,
       country,
       cityKey: cityCfg?.id || null,
       ...(subRegion ? { subRegion } : {}),
@@ -542,7 +544,7 @@ async function main() {
     }
     const gBucket = globalBuckets.get(countrySlug);
     gBucket.records.push(record);
-    gBucket.locations.add(row.Location);
+    gBucket.locations.add(normLocation);
   }
 
   // Strict audits

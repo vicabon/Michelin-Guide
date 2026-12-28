@@ -36,7 +36,7 @@ const REVIEW_CSV_PATH = path.join(OUT_DIR, 'zh-name-review-queue.csv');
 const UA = 'MichelinGuideExplorer/1.0 (https://github.com/vicabon/Michelin-Guide)';
 
 const TARGET_FILES = [
-  { region: 'TW', file: 'taiwan-region.json' },
+  { region: 'TW', file: 'taiwan.json' },
   { region: 'HK', file: 'hong-kong-sar.json' },
   { region: 'CN', file: 'chinese-mainland.json' },
 ];
@@ -61,6 +61,8 @@ const FEHD_PAIRS = [
 
 const TW_TOURISM_ZIP_URL =
   'https://media.taiwan.net.tw/XMLReleaseAll_public/v2.0/Zh_tw/Restaurant-json.zip';
+
+const TW_TAINAN_SHOPS_URL = 'https://www.twtainan.net/data/shops_zh-tw.json';
 
 // OpenCC converters (Node-only build step; browser bundle stays lean!)
 const convCnToTw = OpenCC.Converter({ from: 'cn', to: 'tw' });
@@ -314,8 +316,8 @@ function parseTaiwanWikipediaPage(wikitext) {
         .trim();
       const extracted = extractInlineLatinHint(nameText, first.enHint);
       nameText = extracted.nameText;
-      if (!hasCjk(nameText) || nameText.length > 42) continue;
       if (/^(餐廳|名稱|三星|二星|一星|備註|年度|年份|菜系|菜式|城市)$/.test(nameText)) continue;
+      if (nameText.length > 42) continue;
 
       // In TW star list, second cell holds district/city (e.g. [[大同區_(臺灣)|臺北市大同區]])
       const second = cells[1] ? stripWikitextCell(cells[1]).text : '';
@@ -327,6 +329,21 @@ function parseTaiwanWikipediaPage(wikitext) {
       else if (/高雄/.test(second)) city = 'Kaohsiung';
       else if (/新竹/.test(second)) city = 'Hsinchu';
 
+      if (!hasCjk(nameText)) {
+        if (/[A-Za-z]/.test(nameText) && second && /區|市|縣|菜|料理|餐/.test(second + (cells[2] || ''))) {
+          entries.push({
+            zhName: nameText.trim(),
+            enHint: nameText.trim(),
+            wikiTitle: first.wikiTitle,
+            region: 'TW',
+            cityHint: city,
+            extraText: second,
+            isLatinOnly: true,
+          });
+        }
+        continue;
+      }
+
       entries.push({
         zhName: cleanCandidateZhName(nameText),
         enHint: extracted.enHint,
@@ -334,6 +351,7 @@ function parseTaiwanWikipediaPage(wikitext) {
         region: 'TW',
         cityHint: city,
         extraText: second,
+        isLatinOnly: false,
       });
     }
   }
@@ -721,6 +739,36 @@ async function runLayer1Wikipedia(unresolvedById, stats) {
   }
 
   console.log(`  -> Layer 1a Wikipedia matched: ${hits}`);
+
+  // 3. Auto-tag Taiwan Latin-only official names confirmed on TW Wikipedia star list (e.g. JL Studio, logy, Mume, T+T)
+  let latinTagged = 0;
+  const twLatinPool = wikiEntries.filter((e) => e.region === 'TW' && e.isLatinOnly);
+  for (const rest of [...unresolvedById.values()]) {
+    if (regionFromCountry(rest.country) !== 'TW') continue;
+    const restBase = splitBrandAndBranch(rest.nameEn).base;
+    const hit = twLatinPool.find((we) => {
+      if (we.cityHint && !rest.location.toLowerCase().includes(we.cityHint.toLowerCase())) return false;
+      return stringSimilarity(we.enHint, restBase) >= 0.92;
+    });
+    if (hit) {
+      unresolvedById.delete(rest.id);
+      stats.accept(
+        rest,
+        rest.nameEn,
+        'wikipedia',
+        'verified_official',
+        98,
+        `tw_wiki_latin_official=${hit.enHint}`,
+        true
+      );
+      latinTagged++;
+    }
+  }
+  if (latinTagged > 0) {
+    console.log(`  -> Layer 1a-zh tagged TW Latin-only official names: ${latinTagged}`);
+  }
+
+  return wikiEntries.filter((e) => !e.isLatinOnly && hasCjk(e.zhName));
 }
 
 async function runLayer1bWikidata(unresolvedById, stats) {
@@ -936,7 +984,13 @@ async function runLayer2aHkFehd(unresolvedById, stats) {
   console.log(`  -> Layer 2a HK FEHD matched: ${hits}`);
 }
 
-async function runLayer2bTwTourism(unresolvedById, stats) {
+function isHotelAddress(addr) {
+  return /\b(hotel|resort|palais de chine|mandarin oriental|four seasons|regent|grand hyatt|park hyatt|w taipei|shangri-la|sheraton|marriott|hilton|westin|okura|rosewood|capella|bellavita|department store|mall|breeze|shin kong|taipei 101)\b/i.test(
+    String(addr || '')
+  );
+}
+
+async function runLayer2bTwTourism(unresolvedById, stats, sharedPhoneKeys) {
   const twRests = [...unresolvedById.values()].filter((r) => regionFromCountry(r.country) === 'TW');
   if (twRests.length === 0) return;
 
@@ -1014,6 +1068,9 @@ async function runLayer2bTwTourism(unresolvedById, stats) {
       }
     }
     let best = null;
+    const isHotel = isHotelAddress(rest.addressEn);
+    const restPhones = normalizePhoneKeys(rest.phone, 'TW');
+    const hasShared = restPhones.some((k) => sharedPhoneKeys.has(`TW:${k}`));
     for (const c of cands) {
       const ev = evaluateZhCandidate(
         rest,
@@ -1024,6 +1081,8 @@ async function runLayer2bTwTourism(unresolvedById, stats) {
           lat: c.lat,
           lng: c.lng,
           source: 'tw_tourism_7779',
+          isSharedPhone: hasShared,
+          isHotelAddress: isHotel,
         },
         pinyin
       );
@@ -1031,6 +1090,30 @@ async function runLayer2bTwTourism(unresolvedById, stats) {
         best = { c, ev };
       } else if (ev.status === 'needs_review') {
         stats.recordCandidate(rest.id, c.name, 'tw_tourism_7779', ev.score, ev.evidence);
+      } else if (
+        !hasShared &&
+        !isHotel &&
+        !hasCjk(c.name) &&
+        c.phone &&
+        normalizePhoneKeys(c.phone, 'TW').some((k) => restPhones.includes(k)) &&
+        stringSimilarity(c.name, splitBrandAndBranch(rest.nameEn).base) >= 0.9 &&
+        Number.isFinite(c.lat) &&
+        Number.isFinite(c.lng) &&
+        haversineMeters(rest.lat, rest.lng, c.lat, c.lng) <= 100
+      ) {
+        unresolvedById.delete(rest.id);
+        stats.accept(
+          rest,
+          rest.nameEn,
+          'tw_tourism_7779',
+          'verified_official',
+          95,
+          `tw_tourism_latin_official; phone_match`,
+          true
+        );
+        hits++;
+        best = null;
+        break;
       }
     }
     if (best) {
@@ -1040,6 +1123,102 @@ async function runLayer2bTwTourism(unresolvedById, stats) {
     }
   }
   console.log(`  -> Layer 2b TW Tourism #7779 matched: ${hits}`);
+}
+
+async function runLayer2cTwTainanOpen(unresolvedById, stats, sharedPhoneKeys) {
+  const tainanRests = [...unresolvedById.values()].filter(
+    (r) => regionFromCountry(r.country) === 'TW' && r.location.startsWith('Tainan')
+  );
+  if (tainanRests.length === 0) return;
+
+  console.log(`\n[Layer 2c] Fetching Tainan Travel shops_zh-tw.json for ${tainanRests.length} Tainan restaurants...`);
+  let shops = [];
+  try {
+    const resp = await fetchWithRetry(
+      TW_TAINAN_SHOPS_URL,
+      { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(20000) },
+      3
+    );
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const parsed = await resp.json();
+    shops = Array.isArray(parsed) ? parsed : [];
+    console.log(`  • Loaded ${shops.length} Tainan Travel shops`);
+  } catch (err) {
+    console.warn(`  ! Tainan Travel JSON skipped (non-fatal): ${err.message}`);
+    return;
+  }
+
+  const byPhone = new Map();
+  const grid = new Map();
+  for (const s of shops) {
+    const name = cleanCandidateZhName(s.name);
+    if (!name || !hasCjk(name)) continue;
+    const lat = Number(s.lat);
+    const lng = Number(s.long);
+    const rec = {
+      name,
+      phone: s.tel || '',
+      address: s.address || '',
+      lat: Number.isFinite(lat) ? lat : null,
+      lng: Number.isFinite(lng) ? lng : null,
+    };
+    for (const key of normalizePhoneKeys(rec.phone, 'TW')) {
+      if (!byPhone.has(key)) byPhone.set(key, []);
+      byPhone.get(key).push(rec);
+    }
+    if (rec.lat !== null && rec.lng !== null) {
+      const gk = `${Math.floor(rec.lat * 100)},${Math.floor(rec.lng * 100)}`;
+      if (!grid.has(gk)) grid.set(gk, []);
+      grid.get(gk).push(rec);
+    }
+  }
+
+  let hits = 0;
+  for (const rest of tainanRests) {
+    const cands = new Set();
+    const restPhones = normalizePhoneKeys(rest.phone, 'TW');
+    const hasShared = restPhones.some((k) => sharedPhoneKeys.has(`TW:${k}`));
+    const isHotel = isHotelAddress(rest.addressEn);
+    for (const pk of restPhones) {
+      for (const rec of byPhone.get(pk) || []) cands.add(rec);
+    }
+    const gx = Math.floor(rest.lat * 100);
+    const gy = Math.floor(rest.lng * 100);
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        for (const rec of grid.get(`${gx + dx},${gy + dy}`) || []) {
+          if (haversineMeters(rest.lat, rest.lng, rec.lat, rec.lng) <= 150) cands.add(rec);
+        }
+      }
+    }
+    let best = null;
+    for (const c of cands) {
+      const ev = evaluateZhCandidate(
+        rest,
+        {
+          zhName: c.name,
+          phone: c.phone,
+          lat: c.lat,
+          lng: c.lng,
+          source: 'tw_tainan_open',
+          isSharedPhone: hasShared,
+          isHotelAddress: isHotel,
+        },
+        pinyin
+      );
+      if (ev.accepted && (!best || ev.score > best.ev.score)) {
+        best = { c, ev };
+      } else if (ev.status === 'needs_review') {
+        stats.recordCandidate(rest.id, c.name, 'tw_tainan_open', ev.score, ev.evidence);
+      }
+    }
+    if (best) {
+      unresolvedById.delete(rest.id);
+      stats.accept(rest, best.c.name, 'tw_tainan_open', best.ev.status, best.ev.score, best.ev.evidence);
+      hits++;
+    }
+  }
+  console.log(`  -> Layer 2c Tainan Travel matched: ${hits}`);
 }
 
 async function queryOverpass(ql) {
@@ -1129,7 +1308,15 @@ function extractOsmNames(tags, region) {
   return { zhName, enName };
 }
 
-async function runLayer3OsmOverpass(unresolvedById, stats, maxBatches) {
+function extractPrimaryHouseNumber(addr) {
+  const s = String(addr || '').trim();
+  const m = s.match(/(?:No\.?\s*)?(\d{1,5})(?:-\d{1,3})?\s*,?\s+(?:(?:Section|Lane|Alley|Floor|F)\b|[A-Za-z])/i);
+  if (m) return m[1];
+  const m2 = s.match(/\b(\d{1,5})\s+(?:[A-Za-z]+\s+){0,2}(?:Road|Street|Rd|St|Avenue|Boulevard)\b/i);
+  return m2 ? m2[1] : '';
+}
+
+async function runLayer3OsmOverpass(unresolvedById, stats, maxBatches, sharedPhoneKeys) {
   const regionRank = { TW: 0, HK: 1, CN: 2 };
   const list = [...unresolvedById.values()].sort((a, b) => {
     const ra = regionFromCountry(a.country) || '';
@@ -1155,7 +1342,8 @@ async function runLayer3OsmOverpass(unresolvedById, stats, maxBatches) {
     const clauses = batch
       .map(
         (r) =>
-          `nwr(around:150,${r.lat.toFixed(6)},${r.lng.toFixed(6)})["amenity"~"^(restaurant|fast_food|cafe|food_court|bar|pub)$"]["name"];`
+          `nwr(around:150,${r.lat.toFixed(6)},${r.lng.toFixed(6)})["amenity"~"^(restaurant|fast_food|cafe|food_court|bar|pub|ice_cream)$"]["name"];` +
+          `nwr(around:120,${r.lat.toFixed(6)},${r.lng.toFixed(6)})["shop"~"^(pastry|bakery|tea|deli|food|confectionery|ice_cream)$"]["name"];`
       )
       .join('');
     const ql = `[out:json][timeout:25];(${clauses});out center tags;`;
@@ -1179,6 +1367,10 @@ async function runLayer3OsmOverpass(unresolvedById, stats, maxBatches) {
     for (const rest of batch) {
       const region = regionFromCountry(rest.country);
       const restBase = splitBrandAndBranch(rest.nameEn).base;
+      const restPhones = normalizePhoneKeys(rest.phone, region);
+      const hasShared = restPhones.some((k) => sharedPhoneKeys.has(`${region}:${k}`));
+      const isHotel = isHotelAddress(rest.addressEn);
+      const restHouseNum = extractPrimaryHouseNumber(rest.addressEn);
       let best = null;
       for (const el of elements) {
         const elLat = el.lat ?? el.center?.lat;
@@ -1193,6 +1385,8 @@ async function runLayer3OsmOverpass(unresolvedById, stats, maxBatches) {
         const website = el.tags?.website || el.tags?.['contact:website'] || '';
         const osmEnNameSim = enName ? stringSimilarity(enName, restBase) : 0;
         const osmEnStemSim = enName ? distinctiveNameSimilarity(enName, rest.nameEn) : 0;
+        const osmHouseNum = String(el.tags?.['addr:housenumber'] || '').trim().replace(/[^0-9]/g, '');
+        const houseNumberMatch = Boolean(restHouseNum && osmHouseNum && restHouseNum === osmHouseNum);
         const ev = evaluateZhCandidate(
           rest,
           {
@@ -1204,6 +1398,9 @@ async function runLayer3OsmOverpass(unresolvedById, stats, maxBatches) {
             source: 'osm_overpass',
             osmEnNameSim,
             osmEnStemSim,
+            houseNumberMatch,
+            isSharedPhone: hasShared,
+            isHotelAddress: isHotel,
           },
           pinyin
         );
@@ -1327,7 +1524,7 @@ async function fetchHtmlHead(url) {
   return buf.toString('utf8');
 }
 
-async function runLayer4OfficialWebsites(unresolvedById, stats) {
+async function runLayer4OfficialWebsites(unresolvedById, stats, wikiPool = []) {
   const withWeb = [...unresolvedById.values()].filter((r) => {
     const host = extractNormalizedHost(r.websiteUrl);
     return host && !isSharedOrBlockedHost(host);
@@ -1342,12 +1539,36 @@ async function runLayer4OfficialWebsites(unresolvedById, stats) {
   async function worker() {
     while (cursor < withWeb.length) {
       const rest = withWeb[cursor++];
+      const region = regionFromCountry(rest.country);
+      const cityKey = rest.location.split(',')[0].trim().toLowerCase();
       try {
-        const html = await fetchHtmlHead(rest.websiteUrl);
-        if (!html) continue;
-        const cands = extractZhFromHtml(html, rest.nameEn);
+        let html = await fetchHtmlHead(rest.websiteUrl);
+        let cands = html ? extractZhFromHtml(html, rest.nameEn) : [];
+        // Fallback: if URL points to an /en or /EN_index page and yielded no Chinese name, try origin root /
+        if (cands.length === 0 && /\/(?:en(?:[_-][a-z]+)?|en_index\.html)(?:\/|$)/i.test(rest.websiteUrl)) {
+          try {
+            const originRoot = new URL(rest.websiteUrl).origin + '/';
+            if (originRoot !== rest.websiteUrl) {
+              html = await fetchHtmlHead(originRoot);
+              if (html) cands = extractZhFromHtml(html, rest.nameEn);
+            }
+          } catch {
+            // Non-fatal fallback
+          }
+        }
+        if (cands.length === 0) continue;
+
         let best = null;
         for (const c of cands) {
+          const crossLayerMatch =
+            wikiPool.length > 0 &&
+            wikiPool.some(
+              (we) =>
+                we.region === region &&
+                (!we.cityHint || cityKey.includes(we.cityHint.toLowerCase())) &&
+                (we.zhName === c.zhName ||
+                  (c.zhName.length >= 2 && we.zhName.length >= 2 && c.zhName.includes(we.zhName)))
+            );
           const ev = evaluateZhCandidate(
             rest,
             {
@@ -1356,6 +1577,7 @@ async function runLayer4OfficialWebsites(unresolvedById, stats) {
               source: 'official_website',
               isJsonLd: c.isJsonLd,
               hasRestaurantWord: c.hasRestaurantWord,
+              crossLayerMatch,
             },
             pinyin
           );
@@ -1462,6 +1684,22 @@ async function main() {
     // Fresh registry
   }
 
+  // Build region-scoped shared phone index (e.g. hotel switchboards shared across multiple Michelin restaurants)
+  const phoneFreq = new Map();
+  for (const r of allTargets) {
+    const reg = regionFromCountry(r.country);
+    if (!reg) continue;
+    for (const pk of normalizePhoneKeys(r.phone, reg)) {
+      const k = `${reg}:${pk}`;
+      phoneFreq.set(k, (phoneFreq.get(k) || 0) + 1);
+    }
+  }
+  const sharedPhoneKeys = new Set();
+  for (const [k, cnt] of phoneFreq.entries()) {
+    if (cnt > 1) sharedPhoneKeys.add(k);
+  }
+  console.log(`Detected ${sharedPhoneKeys.size} shared switchboard phone number(s) across TW/HK/CN.`);
+
   const nowIso = new Date().toISOString();
   const unresolvedById = new Map();
   const bestCandidateById = new Map();
@@ -1471,6 +1709,30 @@ async function main() {
   for (const rest of allTargets) {
     const hash = computeUpstreamHash(rest);
     const existing = registry.entries[rest.id];
+    // Repair previously split CJK radical (e.g. 阿城我鳥肉 -> 阿城鵝肉) in-place
+    if (existing && typeof existing.zhNameOfficial === 'string' && existing.zhNameOfficial.includes('我鳥')) {
+      const region = regionFromCountry(rest.country);
+      const variants = computeVariants(cleanCandidateZhName(existing.zhNameOfficial), region);
+      existing.zhNameOfficial = variants.zhNameOfficial;
+      existing.zhNameTw = variants.zhNameTw;
+      existing.zhNameCn = variants.zhNameCn;
+    }
+    // Remove known hotel shared-phone false match so it gets cleanly re-evaluated
+    if (
+      existing &&
+      existing.status !== 'locked_manual' &&
+      existing.source === 'osm_overpass' &&
+      normalizePhoneKeys(rest.phone, regionFromCountry(rest.country)).some((pk) =>
+        sharedPhoneKeys.has(`${regionFromCountry(rest.country)}:${pk}`)
+      ) &&
+      String(existing.evidence || '').includes('phone_match') &&
+      !String(existing.evidence || '').includes('osm_en_tag') &&
+      !String(existing.evidence || '').includes('phonetic')
+    ) {
+      delete registry.entries[rest.id];
+      unresolvedById.set(rest.id, rest);
+      continue;
+    }
     const isResolved =
       existing && ['locked_manual', 'verified_official', 'auto_high_conf'].includes(existing.status);
 
@@ -1480,20 +1742,26 @@ async function main() {
     }
     if (opts.mode === 'retry_unresolved') {
       if (isResolved) {
+        existing.upstreamHash = hash;
         skippedLockedOrVerified++;
         continue;
       }
     } else {
-      // incremental_open_only: skip already resolved with matching upstreamHash
-      if (isResolved && existing.upstreamHash === hash) {
+      // Preserve verified/auto entries when only country suffix changed ('Taiwan Region' -> 'Taiwan')
+      const legacyTwHash =
+        regionFromCountry(rest.country) === 'TW'
+          ? computeUpstreamHash({
+              ...rest,
+              addressEn: rest.addressEn.replace(/,\s*Taiwan\b/i, ', Taiwan Region'),
+            })
+          : '';
+      if (isResolved && (existing.upstreamHash === hash || (legacyTwHash && existing.upstreamHash === legacyTwHash))) {
+        existing.upstreamHash = hash;
         skippedLockedOrVerified++;
         continue;
       }
     }
 
-    // Also note: if restaurant coords in global/chinese-mainland.json haven't been converted to WGS-84 yet
-    // (sync-michelin-data.mjs converts them after Step 5), handle safely via idempotent check below:
-    // Actually Step 5 will make sync-michelin-data.mjs convert CN coords; here we rely on WGS-84 coords in global JSON.
     unresolvedById.set(rest.id, rest);
   }
   console.log(
@@ -1501,9 +1769,11 @@ async function main() {
   );
 
   const stats = {
-    accept(rest, zhName, source, status, confidence, evidence) {
+    accept(rest, zhName, source, status, confidence, evidence, isEnglishOfficial = false) {
       const region = regionFromCountry(rest.country);
-      const variants = computeVariants(zhName, region);
+      const variants = isEnglishOfficial
+        ? { zhNameOfficial: rest.nameEn, zhNameTw: rest.nameEn, zhNameCn: rest.nameEn }
+        : computeVariants(zhName, region);
       registry.entries[rest.id] = {
         upstreamHash: computeUpstreamHash(rest),
         region,
@@ -1511,7 +1781,7 @@ async function main() {
         zhNameOfficial: variants.zhNameOfficial,
         zhNameTw: variants.zhNameTw,
         zhNameCn: variants.zhNameCn,
-        isEnglishOfficial: false,
+        isEnglishOfficial: Boolean(isEnglishOfficial),
         status,
         source,
         confidence,
@@ -1530,16 +1800,17 @@ async function main() {
 
   if (unresolvedById.size > 0) {
     await runLayer1aEnWikipedia(unresolvedById, stats);
-    await runLayer1Wikipedia(unresolvedById, stats);
+    const wikiPool = (await runLayer1Wikipedia(unresolvedById, stats)) || [];
     await runLayer1bWikidata(unresolvedById, stats);
     await runLayer2aHkFehd(unresolvedById, stats);
-    await runLayer2bTwTourism(unresolvedById, stats);
+    await runLayer2bTwTourism(unresolvedById, stats, sharedPhoneKeys);
+    await runLayer2cTwTainanOpen(unresolvedById, stats, sharedPhoneKeys);
     if (!opts.skipOverpass) {
-      await runLayer3OsmOverpass(unresolvedById, stats, opts.maxOverpassBatches);
+      await runLayer3OsmOverpass(unresolvedById, stats, opts.maxOverpassBatches, sharedPhoneKeys);
     } else {
       console.log('\n[Layer 3] Skipped (--skip-overpass)');
     }
-    await runLayer4OfficialWebsites(unresolvedById, stats);
+    await runLayer4OfficialWebsites(unresolvedById, stats, wikiPool);
     runLayer5BrandPropagation(allTargets, registry.entries, unresolvedById, stats);
   }
 

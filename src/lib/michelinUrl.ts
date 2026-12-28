@@ -1,7 +1,7 @@
 import type { RestaurantRecord } from '../types/michelin';
 
 const LOCALE_PREFIX_BY_COUNTRY: Record<string, string> = {
-  'Taiwan Region': 'tw/zh_TW',
+  Taiwan: 'tw/zh_TW',
   'South Korea': 'kr/ko',
   'Hong Kong SAR': 'hk/zh_HK',
   'Macau SAR': 'mo/zh_HK',

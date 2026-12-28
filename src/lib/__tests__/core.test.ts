@@ -129,7 +129,7 @@ describe('localized Michelin URL mapping', () => {
     expect(
       buildLocalMichelinUrl(
         'https://guide.michelin.com/en/taipei-region/taipei/restaurant/le-palais',
-        'Taiwan Region'
+        'Taiwan'
       )
     ).toBe('https://guide.michelin.com/tw/zh_TW/taipei-region/taipei/restaurant/le-palais');
 

@@ -33,7 +33,7 @@ async function main() {
 
   // Build map of upstream TW/HK/CN restaurants for accurate hash & region
   const restById = new Map();
-  for (const fname of ['taiwan-region.json', 'hong-kong-sar.json', 'chinese-mainland.json']) {
+  for (const fname of ['taiwan.json', 'hong-kong-sar.json', 'chinese-mainland.json']) {
     try {
       const list = JSON.parse(await fs.readFile(path.join(GLOBAL_DIR, fname), 'utf8'));
       for (const r of list) restById.set(r.id, r);

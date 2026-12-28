@@ -154,19 +154,32 @@ export function canonicalizeRomanizationToken(raw: string): string {
 
 const SEMANTIC_WORD_MAP: { en: string[]; zh: string[] }[] = [
   { en: ['beef'], zh: ['牛', '牛肉'] },
-  { en: ['pork', 'pig'], zh: ['豬', '猪', '豚'] },
+  { en: ['pork', 'pig'], zh: ['豬', '猪', '豚', '肉'] },
   { en: ['chicken'], zh: ['雞', '鸡', '鳥', '鸟'] },
   { en: ['duck'], zh: ['鴨', '鸭'] },
   { en: ['goose'], zh: ['鵝', '鹅'] },
   { en: ['fish'], zh: ['魚', '鱼'] },
+  { en: ['milkfish'], zh: ['虱目魚', '蝨目魚', '虱目', '蝨目'] },
   { en: ['crab'], zh: ['蟹'] },
   { en: ['prawn', 'shrimp'], zh: ['蝦', '虾'] },
   { en: ['oyster'], zh: ['蚵', '蠔', '蚝', '牡蠣', '牡蛎'] },
-  { en: ['noodle', 'noodles', 'ramen', 'udon', 'soba'], zh: ['麵', '面', '拉麵', '拉面', '粉', '米線', '米线', '烏龍', '乌龙', '蕎麥', '荞麦'] },
-  { en: ['rice', 'sticky', 'glutinous'], zh: ['飯', '饭', '米', '油飯', '油饭', '煲仔'] },
-  { en: ['congee', 'porridge'], zh: ['粥'] },
+  { en: ['lamb', 'goat'], zh: ['羊', '羊肉'] },
+  { en: ['noodle', 'noodles', 'ramen', 'udon', 'soba', 'vermicelli'], zh: ['麵', '面', '拉麵', '拉面', '粉', '米粉', '冬粉', '麵線', '面线', '米線', '米线', '烏龍', '乌龙', '蕎麥', '荞麦'] },
+  { en: ['rice', 'sticky', 'glutinous', 'migao'], zh: ['飯', '饭', '米', '油飯', '油饭', '米糕', '米粿', '碗粿', '煲仔', '肉燥', '滷肉', '魯肉'] },
+  { en: ['congee', 'porridge'], zh: ['粥', '鹹粥', '咸粥'] },
   { en: ['dumpling', 'dumplings', 'bao', 'bun', 'buns'], zh: ['餃', '饺', '包', '點心', '点心', '小籠', '小笼'] },
   { en: ['wonton', 'wanton'], zh: ['雲吞', '云吞', '餛飩', '馄饨', '抄手', '扁食', '扁肉'] },
+  { en: ['guabao'], zh: ['刈包', '割包'] },
+  { en: ['bawan', 'meatball', 'meatballs'], zh: ['肉圓', '肉圆', '貢丸', '贡丸', '魚丸', '鱼丸'] },
+  { en: ['knuckle', 'trotter'], zh: ['豬腳', '猪脚', '腿庫', '蹄膀'] },
+  { en: ['taro'], zh: ['芋', '芋圓', '芋圆'] },
+  { en: ['tofu', 'beancurd'], zh: ['豆腐', '豆花', '豆漿', '豆浆', '荳品'] },
+  { en: ['turnip', 'radish'], zh: ['蘿蔔', '萝卜', '菜頭', '菜头', '粿'] },
+  { en: ['angelica', 'herb', 'herbal'], zh: ['當歸', '当归', '藥膳', '药膳', '中藥'] },
+  { en: ['smoked'], zh: ['燻', '熏', '煙燻'] },
+  { en: ['curry'], zh: ['咖哩', '咖喱'] },
+  { en: ['oden'], zh: ['黑輪', '關東煮', '关东煮'] },
+  { en: ['shabu'], zh: ['涮', '火鍋', '火锅'] },
   { en: ['tea'], zh: ['茶'] },
   { en: ['soup'], zh: ['湯', '汤', '羹'] },
   { en: ['vegetarian', 'veggie', 'vegan'], zh: ['素', '齋', '斋', '蔬'] },
@@ -179,14 +192,24 @@ const SEMANTIC_WORD_MAP: { en: string[]; zh: string[] }[] = [
   { en: ['house', 'hall', 'palace', 'pavilion', 'court', 'garden', 'mansion'], zh: ['樓', '楼', '閣', '阁', '軒', '轩', '堂', '宮', '宫', '館', '馆', '居', '園', '园', '苑', '府', '屋', '院', '舍', '庭'] },
   { en: ['restaurant'], zh: ['餐廳', '餐厅', '餐館', '餐馆', '飯店', '饭店', '酒樓', '酒楼', '酒家', '菜館', '菜馆', '小館', '小馆', '食府', '食肆', '店'] },
   { en: ['shop', 'store', 'stall'], zh: ['店', '鋪', '铺', '攤', '摊', '號', '号', '記', '记'] },
-  { en: ['bakery', 'pastry', 'cake'], zh: ['餅', '饼', '包', '糕', '點', '点'] },
+  { en: ['bakery', 'pastry', 'cake'], zh: ['餅', '饼', '包', '糕', '粿', '點', '点'] },
   { en: ['dim sum', 'dimsum'], zh: ['點心', '点心', '茶樓', '茶楼'] },
+  { en: ['rice cake'], zh: ['米糕', '米粿', '碗粿', '年糕', '糕', '粿'] },
+  { en: ['no name', 'unnamed'], zh: ['無名', '无名'] },
+  { en: ['braised pork', 'lu rou', 'rou zao'], zh: ['滷肉', '魯肉', '肉燥'] },
+  { en: ['mee sua'], zh: ['麵線', '面线'] },
+  { en: ['may'], zh: ['五月'] },
+  { en: ['snow'], zh: ['雪'] },
+  { en: ['page'], zh: ['頁', '页'] },
   { en: ['braised'], zh: ['滷', '卤', '魯', '鲁', '紅燒', '红烧', '燉', '炖'] },
   { en: ['fried', 'crispy'], zh: ['炸', '煎', '炒', '酥', '脆'] },
   { en: ['steamed'], zh: ['蒸', '清蒸'] },
   { en: ['spicy', 'chili', 'sichuan'], zh: ['辣', '麻', '川'] },
   { en: ['cantonese'], zh: ['粵', '粤', '廣', '广', '港'] },
   { en: ['taiwanese'], zh: ['臺', '台'] },
+  { en: ['hakka', 'hakkanese'], zh: ['客家', '客'] },
+  { en: ['hunan'], zh: ['湘'] },
+  { en: ['shanghai'], zh: ['滬', '沪', '上海'] },
 ];
 
 const SEMANTIC_STOP_EN = new Set([
@@ -320,7 +343,7 @@ export function computePhoneticScore(
   for (let i = 0; i < enTokensRaw.length; i++) {
     const etRaw = enTokensRaw[i];
     const etCan = enCanonicalTokens[i];
-    if (etRaw.length < 2) continue;
+    if (etRaw.length < 2 && etRaw !== 'a') continue;
 
     let matched = false;
     for (let j = 0; j < zhSyllables.length; j++) {
@@ -501,7 +524,7 @@ export interface BipartiteMatchItem {
   zhName: string;
   score: number;
   isEnglishOfficial: boolean;
-  source: 'bipartite_list_match' | 'bipartite_llm_closed_set';
+  source: 'bipartite_list_match' | 'bipartite_llm_closed_set' | 'manual';
 }
 
 export function runZeroTokenBipartiteMatch(

@@ -45,7 +45,7 @@ describe('evaluateZhCandidate anti-hallucination rejections', () => {
   const lePalais = {
     nameEn: 'Le Palais',
     addressEn: '17F, Palais de Chine Hotel, Taipei',
-    country: 'Taiwan Region',
+    country: 'Taiwan',
     lat: 25.049163,
     lng: 121.516889,
     phone: '+886221819985',
@@ -83,7 +83,7 @@ describe('evaluateZhCandidate anti-hallucination rejections', () => {
         reason: 'corporate_group',
       },
       {
-        rest: { nameEn: 'de nuit', country: 'Taiwan Region', lat: 25.03, lng: 121.55, websiteUrl: 'https://denuit.example' },
+        rest: { nameEn: 'de nuit', country: 'Taiwan', lat: 25.03, lng: 121.55, websiteUrl: 'https://denuit.example' },
         cand: { zhName: '台北米其林一星法式餐廳', source: 'official_website', website: 'https://denuit.example' },
         reason: 'seo_or_award_slogan',
       },
@@ -98,7 +98,7 @@ describe('evaluateZhCandidate anti-hallucination rejections', () => {
         reason: 'generic_cuisine_or_venue',
       },
       {
-        rest: { nameEn: 'EMBERS', country: 'Taiwan Region', lat: 25.03, lng: 121.55, websiteUrl: 'https://embers.example' },
+        rest: { nameEn: 'EMBERS', country: 'Taiwan', lat: 25.03, lng: 121.55, websiteUrl: 'https://embers.example' },
         cand: { zhName: 'EMBERS 餐廳', source: 'official_website', website: 'https://embers.example' },
         reason: 'latin_brand_with_generic_zh_suffix',
       },
@@ -113,7 +113,7 @@ describe('evaluateZhCandidate anti-hallucination rejections', () => {
 
   it('rejects unanchored official website titles and FEHD generic-suffix mismatches', () => {
     const cho = evaluateZhCandidate(
-      { nameEn: 'Cho', country: 'Taiwan Region', lat: 22.6, lng: 120.3, websiteUrl: 'https://ssaw.example' },
+      { nameEn: 'Cho', country: 'Taiwan', lat: 22.6, lng: 120.3, websiteUrl: 'https://ssaw.example' },
       { zhName: 'S.S.A.W 春生夏 秋藏冬', source: 'official_website', website: 'https://ssaw.example', isJsonLd: false },
       pinyin
     );
@@ -133,7 +133,7 @@ describe('evaluateZhCandidate anti-hallucination rejections', () => {
     assert.equal(engKee.accepted, false);
 
     const firns = evaluateZhCandidate(
-      { nameEn: 'FIRNS', country: 'Taiwan Region', lat: 24.15, lng: 120.66, websiteUrl: 'https://firns.example' },
+      { nameEn: 'FIRNS', country: 'Taiwan', lat: 24.15, lng: 120.66, websiteUrl: 'https://firns.example' },
       { zhName: 'FIRNS 台中法式餐廳', source: 'official_website', website: 'https://firns.example' },
       pinyin
     );
@@ -172,7 +172,7 @@ describe('evaluateZhCandidate anti-hallucination rejections', () => {
 describe('evaluateZhCandidate acceptances across verified layers', () => {
   it('accepts Wikipedia inline-Latin and bipartite phonetic star matches', () => {
     const tairroir = evaluateZhCandidate(
-      { nameEn: 'Taïrroir', country: 'Taiwan Region', lat: 25.08, lng: 121.55 },
+      { nameEn: 'Taïrroir', country: 'Taiwan', lat: 25.08, lng: 121.55 },
       { zhName: '態芮', source: 'wikipedia', enHintMatch: true, enHintSim: 1.0 },
       pinyin
     );
@@ -218,7 +218,7 @@ describe('evaluateZhCandidate acceptances across verified layers', () => {
     assert.equal(farmHouse.status, 'verified_official');
 
     const chiaI = evaluateZhCandidate(
-      { nameEn: 'Chia I', country: 'Taiwan Region', lat: 25.05, lng: 121.52, phone: '+886225551234' },
+      { nameEn: 'Chia I', country: 'Taiwan', lat: 25.05, lng: 121.52, phone: '+886225551234' },
       { zhName: '嘉邑海鮮小館', source: 'tw_tourism_7779', phone: '02-2555-1234', lat: 25.05001, lng: 121.52001 },
       pinyin
     );
@@ -227,7 +227,7 @@ describe('evaluateZhCandidate acceptances across verified layers', () => {
     assert.ok(chiaI.score >= 90);
 
     const osmBilingual = evaluateZhCandidate(
-      { nameEn: 'Le Palais', country: 'Taiwan Region', lat: 25.049163, lng: 121.516889 },
+      { nameEn: 'Le Palais', country: 'Taiwan', lat: 25.049163, lng: 121.516889 },
       {
         zhName: '頤宮',
         source: 'osm_overpass',

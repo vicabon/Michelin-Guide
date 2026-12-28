@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Download,
+  ExternalLink,
   Loader2,
   Sparkles,
   Trash2,
@@ -32,7 +33,7 @@ interface ZhNameMatcherPanelProps {
 }
 
 const REGION_META: Record<ZhRegionCode, { label: string; slug: string }> = {
-  TW: { label: '台灣（7 縣市）', slug: 'taiwan-region' },
+  TW: { label: '台灣（7 縣市）', slug: 'taiwan' },
   HK: { label: '香港', slug: 'hong-kong-sar' },
   CN: { label: '中國大陸（20 城）', slug: 'chinese-mainland' },
 };
@@ -80,6 +81,9 @@ export function ZhNameMatcherPanel({
   const [matches, setMatches] = useState<BipartiteMatchItem[]>([]);
   const [residualRests, setResidualRests] = useState<RestaurantRecord[]>([]);
   const [residualZh, setResidualZh] = useState<string[]>([]);
+  const [showAssistQueue, setShowAssistQueue] = useState(true);
+  const [manualDrafts, setManualDrafts] = useState<Record<string, string>>({});
+  const [assistLimit, setAssistLimit] = useState(25);
 
   useEffect(() => {
     let cancelled = false;
@@ -89,6 +93,7 @@ export function ZhNameMatcherPanel({
     setMatches([]);
     setResidualRests([]);
     setResidualZh([]);
+    setAssistLimit(25);
     (async () => {
       try {
         const resp = await fetch(
@@ -481,7 +486,15 @@ export function ZhNameMatcherPanel({
                       />
                     </td>
                     <td>{m.score}%</td>
-                    <td>{m.source === 'bipartite_llm_closed_set' ? 'AI 閉集' : '拼音'}</td>
+                    <td>
+                      {m.source === 'bipartite_llm_closed_set'
+                        ? 'AI 閉集'
+                        : m.source === 'manual'
+                          ? m.isEnglishOfficial
+                            ? '官方即外文'
+                            : '手動校正'
+                          : '拼音'}
+                    </td>
                     <td>
                       <button
                         type="button"
@@ -515,6 +528,165 @@ export function ZhNameMatcherPanel({
           </div>
         </div>
       )}
+
+      <div className="kv-item">
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: 8,
+            flexWrap: 'wrap',
+            marginBottom: showAssistQueue ? 8 : 0,
+          }}
+        >
+          <div>
+            <div className="kv-item__label" style={{ margin: 0 }}>
+              逐筆開米其林官網快速校正（零爬蟲・合法本人檢視）
+            </div>
+            <div className="form-help" style={{ marginTop: 2 }}>
+              官方頁面受反機器人保護，不可自動化抓取；點選下方「開官網」在新分頁確認官方店名後，輸入中文或點擊「官方即外文」加入鎖定清單，再一鍵套用或匯出 Patch 永久保存。
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn btn--sm"
+            onClick={() => setShowAssistQueue((v) => !v)}
+          >
+            {showAssistQueue ? '收合佇列' : `展開佇列（${targetRestaurants.length}）`}
+          </button>
+        </div>
+
+        {showAssistQueue && (
+          <>
+            {loadingRegion ? (
+              <div className="form-help">載入地區資料中…</div>
+            ) : targetRestaurants.length === 0 ? (
+              <div className="form-help">目前篩選範圍內已全部補齊！</div>
+            ) : (
+              <>
+                <div className="zh-match-table-wrap">
+                  <table className="zh-match-table">
+                    <thead>
+                      <tr>
+                        <th>餐廳（評級／地區）</th>
+                        <th>官網</th>
+                        <th>中文店名校正</th>
+                        <th />
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {targetRestaurants.slice(0, assistLimit).map((r) => {
+                        const queued = matches.some((m) => m.restaurant.id === r.id);
+                        const draftVal = manualDrafts[r.id] ?? '';
+                        const city = r.location.split(',')[0].trim();
+                        return (
+                          <tr key={r.id}>
+                            <td>
+                              <div style={{ fontWeight: 600, fontSize: '0.84rem' }}>{r.nameEn}</div>
+                              <div className="form-help" style={{ margin: 0 }}>
+                                {AWARD_META[r.award].label} · {city}
+                              </div>
+                            </td>
+                            <td>
+                              {r.michelinUrlLocal ? (
+                                <a
+                                  href={r.michelinUrlLocal}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="btn btn--sm"
+                                  style={{ whiteSpace: 'nowrap' }}
+                                >
+                                  <ExternalLink size={12} />
+                                  開官網
+                                </a>
+                              ) : (
+                                <span className="form-help">—</span>
+                              )}
+                            </td>
+                            <td>
+                              <input
+                                type="text"
+                                className="control-input"
+                                style={{ padding: '4px 8px', fontSize: '0.82rem', minWidth: 140 }}
+                                placeholder="輸入官方中文店名"
+                                value={draftVal}
+                                disabled={queued}
+                                onChange={(e) => {
+                                  const v = e.target.value;
+                                  setManualDrafts((prev) => ({ ...prev, [r.id]: v }));
+                                }}
+                              />
+                            </td>
+                            <td>
+                              <div style={{ display: 'flex', gap: 4, flexWrap: 'nowrap' }}>
+                                <button
+                                  type="button"
+                                  className="btn btn--sm btn--primary"
+                                  disabled={queued || !draftVal.trim()}
+                                  onClick={() => {
+                                    const zh = draftVal.trim();
+                                    if (!zh) return;
+                                    setMatches((prev) => [
+                                      ...prev,
+                                      {
+                                        restaurant: r,
+                                        zhName: zh,
+                                        score: 100,
+                                        isEnglishOfficial: false,
+                                        source: 'manual',
+                                      },
+                                    ]);
+                                    setStatusMsg(`已加入手動校正：${r.nameEn} → ${zh}`);
+                                  }}
+                                >
+                                  {queued ? '已加入' : '加入'}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn--sm"
+                                  disabled={queued}
+                                  title="標記此店官方原名即為外文（不需中文翻譯）"
+                                  onClick={() => {
+                                    setMatches((prev) => [
+                                      ...prev,
+                                      {
+                                        restaurant: r,
+                                        zhName: r.nameEn,
+                                        score: 100,
+                                        isEnglishOfficial: true,
+                                        source: 'manual',
+                                      },
+                                    ]);
+                                    setStatusMsg(`已標記官方即外文：${r.nameEn}`);
+                                  }}
+                                >
+                                  官方即外文
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                {targetRestaurants.length > assistLimit && (
+                  <div style={{ marginTop: 8, textAlign: 'center' }}>
+                    <button
+                      type="button"
+                      className="btn btn--sm"
+                      onClick={() => setAssistLimit((n) => n + 25)}
+                    >
+                      顯示更多（目前 {assistLimit} / {targetRestaurants.length}）
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

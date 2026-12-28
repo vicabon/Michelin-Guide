@@ -17,7 +17,7 @@ const GLOBAL_DIR = path.join(ROOT, 'public', 'data', 'global');
 const REGISTRY_PATH = path.join(ROOT, 'data', 'zh-name-registry.json');
 
 const REGION_FILES = {
-  TW: 'taiwan-region.json',
+  TW: 'taiwan.json',
   HK: 'hong-kong-sar.json',
   CN: 'chinese-mainland.json',
 };

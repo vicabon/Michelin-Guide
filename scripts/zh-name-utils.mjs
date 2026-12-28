@@ -78,7 +78,7 @@ export function haversineMeters(lat1, lng1, lat2, lng2) {
 }
 
 export function regionFromCountry(country) {
-  if (country === 'Taiwan Region') return 'TW';
+  if (country === 'Taiwan' || country === 'Taiwan Region') return 'TW';
   if (country === 'Hong Kong SAR') return 'HK';
   if (country === 'Chinese Mainland') return 'CN';
   return null;
@@ -182,6 +182,13 @@ export const HOTEL_OR_SOCIAL_HOSTS = new Set([
   'weibo.com',
   'xiaohongshu.com',
   'google.com',
+  'maps.app.goo.gl',
+  'goo.gl',
+  'regenttaiwan.com',
+  'grandvictoria.com.tw',
+  'gvrb.com.tw',
+  'caesarpark.com.tw',
+  'bellavita.com.tw',
   'sites.google.com',
   'wordpress.com',
   'wixsite.com',
@@ -344,6 +351,32 @@ export function canonicalizeRomanizationToken(raw) {
     yen: 'yan',
     ying: 'ying',
     yu: 'yu',
+    a: 'a',
+    ah: 'a',
+    chia: 'jia',
+    nung: 'nong',
+    jhen: 'zhen',
+    cian: 'qian',
+    ciao: 'qiao',
+    syan: 'xian',
+    syang: 'xiang',
+    zai: 'zi',
+    jhang: 'zhang',
+    jheng: 'zheng',
+    jhou: 'zhou',
+    jhu: 'zhu',
+    jhih: 'zhi',
+    ciou: 'qiu',
+    ceng: 'zeng',
+    siao: 'xiao',
+    syu: 'xu',
+    siang: 'xiang',
+    sin: 'xin',
+    sih: 'shi',
+    sui: 'shui',
+    chun: 'chun',
+    chuang: 'zhuang',
+    yung: 'yong',
   };
   if (exactMap[t]) return exactMap[t];
 
@@ -380,19 +413,32 @@ export function canonicalizeRomanizationToken(raw) {
 
 const SEMANTIC_WORD_MAP = [
   { en: ['beef'], zh: ['牛', '牛肉'] },
-  { en: ['pork', 'pig'], zh: ['豬', '猪', '豚'] },
+  { en: ['pork', 'pig'], zh: ['豬', '猪', '豚', '肉'] },
   { en: ['chicken'], zh: ['雞', '鸡', '鳥', '鸟'] },
   { en: ['duck'], zh: ['鴨', '鸭'] },
   { en: ['goose'], zh: ['鵝', '鹅'] },
   { en: ['fish'], zh: ['魚', '鱼'] },
+  { en: ['milkfish'], zh: ['虱目魚', '蝨目魚', '虱目', '蝨目'] },
   { en: ['crab'], zh: ['蟹'] },
   { en: ['prawn', 'shrimp'], zh: ['蝦', '虾'] },
   { en: ['oyster'], zh: ['蚵', '蠔', '蚝', '牡蠣', '牡蛎'] },
-  { en: ['noodle', 'noodles', 'ramen', 'udon', 'soba'], zh: ['麵', '面', '拉麵', '拉面', '粉', '米線', '米线', '烏龍', '乌龙', '蕎麥', '荞麦'] },
-  { en: ['rice', 'sticky', 'glutinous'], zh: ['飯', '饭', '米', '油飯', '油饭', '煲仔'] },
-  { en: ['congee', 'porridge'], zh: ['粥'] },
+  { en: ['lamb', 'goat'], zh: ['羊', '羊肉'] },
+  { en: ['noodle', 'noodles', 'ramen', 'udon', 'soba', 'vermicelli'], zh: ['麵', '面', '拉麵', '拉面', '粉', '米粉', '冬粉', '麵線', '面线', '米線', '米线', '烏龍', '乌龙', '蕎麥', '荞麦'] },
+  { en: ['rice', 'sticky', 'glutinous', 'migao'], zh: ['飯', '饭', '米', '油飯', '油饭', '米糕', '米粿', '碗粿', '煲仔', '肉燥', '滷肉', '魯肉'] },
+  { en: ['congee', 'porridge'], zh: ['粥', '鹹粥', '咸粥'] },
   { en: ['dumpling', 'dumplings', 'bao', 'bun', 'buns'], zh: ['餃', '饺', '包', '點心', '点心', '小籠', '小笼'] },
   { en: ['wonton', 'wanton'], zh: ['雲吞', '云吞', '餛飩', '馄饨', '抄手', '扁食', '扁肉'] },
+  { en: ['guabao'], zh: ['刈包', '割包'] },
+  { en: ['bawan', 'meatball', 'meatballs'], zh: ['肉圓', '肉圆', '貢丸', '贡丸', '魚丸', '鱼丸'] },
+  { en: ['knuckle', 'trotter'], zh: ['豬腳', '猪脚', '腿庫', '蹄膀'] },
+  { en: ['taro'], zh: ['芋', '芋圓', '芋圆'] },
+  { en: ['tofu', 'beancurd'], zh: ['豆腐', '豆花', '豆漿', '豆浆', '荳品'] },
+  { en: ['turnip', 'radish'], zh: ['蘿蔔', '萝卜', '菜頭', '菜头', '粿'] },
+  { en: ['angelica', 'herb', 'herbal'], zh: ['當歸', '当归', '藥膳', '药膳', '中藥'] },
+  { en: ['smoked'], zh: ['燻', '熏', '煙燻'] },
+  { en: ['curry'], zh: ['咖哩', '咖喱'] },
+  { en: ['oden'], zh: ['黑輪', '關東煮', '关东煮'] },
+  { en: ['shabu'], zh: ['涮', '火鍋', '火锅'] },
   { en: ['tea'], zh: ['茶'] },
   { en: ['soup'], zh: ['湯', '汤', '羹'] },
   { en: ['vegetarian', 'veggie', 'vegan'], zh: ['素', '齋', '斋', '蔬'] },
@@ -405,14 +451,24 @@ const SEMANTIC_WORD_MAP = [
   { en: ['house', 'hall', 'palace', 'pavilion', 'court', 'garden', 'mansion'], zh: ['樓', '楼', '閣', '阁', '軒', '轩', '堂', '宮', '宫', '館', '馆', '居', '園', '园', '苑', '府', '屋', '院', '舍', '庭'] },
   { en: ['restaurant'], zh: ['餐廳', '餐厅', '餐館', '餐馆', '飯店', '饭店', '酒樓', '酒楼', '酒家', '菜館', '菜馆', '小館', '小馆', '食府', '食肆', '店'] },
   { en: ['shop', 'store', 'stall'], zh: ['店', '鋪', '铺', '攤', '摊', '號', '号', '記', '记'] },
-  { en: ['bakery', 'pastry', 'cake'], zh: ['餅', '饼', '包', '糕', '點', '点'] },
+  { en: ['bakery', 'pastry', 'cake'], zh: ['餅', '饼', '包', '糕', '粿', '點', '点'] },
   { en: ['dim sum', 'dimsum'], zh: ['點心', '点心', '茶樓', '茶楼'] },
+  { en: ['rice cake'], zh: ['米糕', '米粿', '碗粿', '年糕', '糕', '粿'] },
+  { en: ['no name', 'unnamed'], zh: ['無名', '无名'] },
+  { en: ['braised pork', 'lu rou', 'rou zao'], zh: ['滷肉', '魯肉', '肉燥'] },
+  { en: ['mee sua'], zh: ['麵線', '面线'] },
+  { en: ['may'], zh: ['五月'] },
+  { en: ['snow'], zh: ['雪'] },
+  { en: ['page'], zh: ['頁', '页'] },
   { en: ['braised'], zh: ['滷', '卤', '魯', '鲁', '紅燒', '红烧', '燉', '炖'] },
   { en: ['fried', 'crispy'], zh: ['炸', '煎', '炒', '酥', '脆'] },
   { en: ['steamed'], zh: ['蒸', '清蒸'] },
   { en: ['spicy', 'chili', 'sichuan'], zh: ['辣', '麻', '川'] },
   { en: ['cantonese'], zh: ['粵', '粤', '廣', '广', '港'] },
   { en: ['taiwanese'], zh: ['臺', '台'] },
+  { en: ['hakka', 'hakkanese'], zh: ['客家', '客'] },
+  { en: ['hunan'], zh: ['湘'] },
+  { en: ['shanghai'], zh: ['滬', '沪', '上海'] },
 ];
 
 const SEMANTIC_STOP_EN = new Set([
@@ -575,7 +631,7 @@ export function computePhoneticScore(zhName, enName, pinyinFn) {
   for (let i = 0; i < enTokensRaw.length; i++) {
     const etRaw = enTokensRaw[i];
     const etCan = enCanonicalTokens[i];
-    if (etRaw.length < 2) continue;
+    if (etRaw.length < 2 && etRaw !== 'a') continue;
 
     // 1. Direct or canonical syllable match
     let matched = false;
@@ -760,6 +816,7 @@ export function cleanCandidateZhName(raw) {
   return String(raw || '')
     .replace(/\s+/g, ' ')
     .replace(/[\u200b-\u200f\ufeff]/g, '')
+    .replace(/我鳥/g, '鵝')
     .replace(/^[「『【《"'\s]+|[」』】》"'\s]+$/g, '')
     .trim();
 }
@@ -832,13 +889,29 @@ export function evaluateZhCandidate(restaurant, candidate, pinyinFn) {
   let score = 0;
   const reasons = [];
 
-  if (phoneMatch) {
+  const isSharedPhone = Boolean(candidate.isSharedPhone);
+  const isHotelAddr = Boolean(candidate.isHotelAddress);
+
+  if (phoneMatch && !isSharedPhone) {
     score += 55;
     reasons.push('phone_match');
     if (distanceMeters !== null && distanceMeters <= 100) {
       score += 15;
       reasons.push('phone_colocated');
+    } else if (
+      (candidate.source === 'tw_tourism_7779' || candidate.source === 'tw_tainan_open') &&
+      !isHotelAddr &&
+      (distanceMeters === null || distanceMeters <= 500 || phonetic.score >= 0.35)
+    ) {
+      score += 25;
+      reasons.push('unique_phone_tw');
     }
+  } else if (phoneMatch && isSharedPhone) {
+    reasons.push('shared_phone_ignored');
+  }
+  if (candidate.crossLayerMatch) {
+    score += 65;
+    reasons.push('cross_layer_corroborated');
   }
   if (websiteDomainMatch) {
     score += 45;
@@ -890,6 +963,16 @@ export function evaluateZhCandidate(restaurant, candidate, pinyinFn) {
     score += 68;
     reasons.push(`osm_en_tag=${candidate.osmEnNameSim.toFixed(2)}`);
   }
+  if (
+    candidate.source === 'osm_overpass' &&
+    candidate.houseNumberMatch &&
+    distanceMeters !== null &&
+    distanceMeters <= 60 &&
+    !isHotelAddr
+  ) {
+    score += 60;
+    reasons.push('osm_addr_num');
+  }
   if (addrOverlap.numMatch && addrOverlap.roadMatch) {
     score += 25;
     reasons.push('addr_exact_road_num');
@@ -917,6 +1000,7 @@ export function evaluateZhCandidate(restaurant, candidate, pinyinFn) {
   if (
     (candidate.source === 'osm_overpass' ||
       candidate.source === 'tw_tourism_7779' ||
+      candidate.source === 'tw_tainan_open' ||
       candidate.source === 'wikidata') &&
     zhOnlyCjk.length >= 2 &&
     enCompactLen >= 4 &&
@@ -947,7 +1031,12 @@ export function evaluateZhCandidate(restaurant, candidate, pinyinFn) {
       reasons.push(`dist=${distanceMeters}m`);
     } else if (distanceMeters <= 400) {
       reasons.push(`dist=${distanceMeters}m`);
-    } else if (distanceMeters > 600 && !phoneMatch && !websiteDomainMatch && candidate.source !== 'wikipedia') {
+    } else if (
+      distanceMeters > 600 &&
+      !(phoneMatch && !isSharedPhone) &&
+      !websiteDomainMatch &&
+      candidate.source !== 'wikipedia'
+    ) {
       score -= 40;
       reasons.push(`dist_veto=${distanceMeters}m`);
     }
@@ -957,6 +1046,7 @@ export function evaluateZhCandidate(restaurant, candidate, pinyinFn) {
 
   // Hard verification anchors — prevent blind spatial/name hallucinations!
   const strongAnchor =
+    Boolean(candidate.crossLayerMatch) ||
     (candidate.source === 'wikipedia' && ((candidate.enHintMatch && wikiStemOk) || phonetic.score >= 0.8)) ||
     (candidate.source === 'wikidata' &&
       candidate.enHintSim >= 0.88 &&
@@ -971,7 +1061,14 @@ export function evaluateZhCandidate(restaurant, candidate, pinyinFn) {
       (candidate.osmEnStemSim ?? candidate.osmEnNameSim) >= 0.85 &&
       distanceMeters !== null &&
       distanceMeters <= 150) ||
-    (phoneMatch && (distanceMeters === null || distanceMeters <= 600 || phonetic.score >= 0.35)) ||
+    (candidate.source === 'osm_overpass' &&
+      candidate.houseNumberMatch &&
+      distanceMeters !== null &&
+      distanceMeters <= 60 &&
+      !isHotelAddr) ||
+    (phoneMatch &&
+      !isSharedPhone &&
+      (distanceMeters === null || distanceMeters <= 600 || phonetic.score >= 0.35)) ||
     (websiteDomainMatch && candidate.source !== 'official_website' && (phonetic.score >= 0.35 || candidate.isJsonLd)) ||
     (candidate.source === 'official_website' && websiteDomainMatch && (candidate.isJsonLd || phonetic.score >= 0.5)) ||
     (distanceMeters !== null &&
@@ -984,7 +1081,9 @@ export function evaluateZhCandidate(restaurant, candidate, pinyinFn) {
     const status =
       candidate.source === 'wikipedia' ||
       candidate.source === 'hk_fehd' ||
-      candidate.source === 'tw_tourism_7779'
+      candidate.source === 'tw_tourism_7779' ||
+      candidate.source === 'tw_tainan_open' ||
+      candidate.crossLayerMatch
         ? 'verified_official'
         : 'auto_high_conf';
     return {

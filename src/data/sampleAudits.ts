@@ -13,7 +13,7 @@ export const SAMPLE_AUDIT_BY_RESTAURANT_ID: Record<string, DeepAuditReport> = {
       englishName: 'Le Palais',
       localAddress: '臺北市大同區承德路一段3號17樓（君品酒店內）',
       englishAddress:
-        '17F, Palais de Chine Hotel, 3, Section 1, Chengde Road, Datong District, Taipei, 103, Taiwan Region',
+        '17F, Palais de Chine Hotel, 3, Section 1, Chengde Road, Datong District, Taipei, 103, Taiwan',
       localCuisine: '粵菜',
       englishCuisine: 'Cantonese',
       recommendedDishes: [
@@ -94,7 +94,7 @@ export const SAMPLE_AUDIT_BY_RESTAURANT_ID: Record<string, DeepAuditReport> = {
       localName: '雋 GEN（示範預覽）',
       englishName: 'GEN',
       localAddress: '高雄市前鎮區復興四路8號',
-      englishAddress: '8 Fusing 4th Road, Cianjhen District, Kaohsiung, Taiwan Region',
+      englishAddress: '8 Fusing 4th Road, Cianjhen District, Kaohsiung, Taiwan',
       localCuisine: '粵菜',
       englishCuisine: 'Cantonese',
       recommendedDishes: [

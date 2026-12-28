@@ -91,13 +91,30 @@ export function RestaurantCard({
       </div>
 
       <div className="card-title-group">
-        {localName ? (
+        {localName && !restaurant.isEnglishOfficial ? (
           <>
             <h2 className="card-title-local">{localName}</h2>
             <p className="card-title-en">{restaurant.nameEn}</p>
           </>
         ) : (
-          <h2 className="card-title-local">{restaurant.nameEn}</h2>
+          <h2 className="card-title-local">
+            {override?.customLocalName?.trim() || restaurant.nameEn}
+            {restaurant.isEnglishOfficial && !override?.customLocalName?.trim() && (
+              <span
+                className="badge"
+                style={{
+                  marginLeft: 8,
+                  fontSize: '0.68rem',
+                  fontWeight: 500,
+                  verticalAlign: 'middle',
+                  color: 'var(--text-secondary, #555)',
+                  backgroundColor: 'var(--surface-muted, #f1f3f5)',
+                }}
+              >
+                官方即外文
+              </span>
+            )}
+          </h2>
         )}
       </div>
 
